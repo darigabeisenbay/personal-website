@@ -1,0 +1,9 @@
+flowchart LR
+    R(["Recruiter"]) --- UC1(("View projects"))
+    A(["Admissions officer"]) --- UC2(("Read education & achievements"))
+    V(["Any visitor"]) --- UC3(("Switch language KK/RU/EN"))
+    V --- UC4(("Send a message"))
+    V --- UC5(("Open LinkedIn / GitHub"))
+    O(["Owner"]) --- UC6(("Read stored messages via File Manager"))
+    O --- UC7(("Edit content & redeploy"))
+    UC4 -. includes .-> UC8(("Validate & block spam"))

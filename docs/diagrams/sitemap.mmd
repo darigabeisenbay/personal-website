@@ -1,0 +1,11 @@
+flowchart TD
+    ROOT["/ – language chooser"] --> KK["/kk/"] & RU["/ru/"] & EN["/en/"]
+    EN --> H["index.html – Home"]
+    EN --> E["education.html – KBTU · school · achievements · subjects"]
+    EN --> P["projects.html – projects"]
+    EN --> L["life.html – hobbies · volunteering · mentoring"]
+    EN --> F["plans.html – future plans"]
+    EN --> CT["contact.html – links · form · privacy"]
+    CT -. POST .-> PHP["/contact.php"]
+    KK -. same pages .- EN
+    RU -. same pages .- EN

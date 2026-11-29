@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph DEV["Developer machine (build time)"]
+        C["content/kk.json · ru.json · en.json"] --> BUILD["src/build.mjs<br/>(key check, escaping)"]
+        T["src/templates.mjs<br/>layout · nav · page functions"] --> BUILD
+        BUILD --> DIST["dist/ (static release)"]
+        TESTS["tests/ (node:test + Playwright)"] -.checks.-> DIST
+    end
+    subgraph HOST["InfinityFree htdocs (runtime, HTTPS)"]
+        HT[".htaccess<br/>HTTPS redirect · headers · 404"]
+        PAGES["/kk /ru /en *.html"]
+        ASSETS["assets/css/site.css<br/>assets/js/site.js<br/>assets/img/*"]
+        PHP["contact.php"]
+        PRIV[("private-data/<br/>Require all denied")]
+        PHP --> PRIV
+    end
+    DIST -- "upload (File Manager / FTP)" --> HOST
+    VISITOR(("Visitor browser")) -- GET --> PAGES
+    PAGES --> ASSETS
+    VISITOR -- "POST form" --> PHP
