@@ -13,10 +13,10 @@ sequenceDiagram
         P->>P: check method, lang whitelist, lengths, honeypot, token signature and age (≥ 3 s, ≤ 2 h)
         P->>S: read/update rate-limit file for sha256(ip + secret)
         alt validation or anti-spam fails
-            P-->>B: 303 redirect /lang/contact.html?status=error-code#form
+            P-->>B: 303 redirect /lang/contact.html?status=error-code#status-code
         else accepted
             P->>S: append JSON line (flock, size cap 1 MB)
-            P-->>B: 303 redirect /lang/contact.html?status=sent#form
+            P-->>B: 303 redirect /lang/contact.html?status=sent#status-code
         end
         B-->>V: localized status message
     end

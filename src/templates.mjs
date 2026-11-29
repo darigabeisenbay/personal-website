@@ -363,6 +363,9 @@ function contact(c) {
   const t = c.contact;
   const lang = c.lang.code;
   const statusAttrs = Object.entries(t.status).map(([k, v]) => ` data-status-${k}="${esc(v)}"`).join('');
+  // No-JS fallback: contact.php redirects to ?status=<code>#status-<code>; CSS shows only the :target message.
+  const statusMsgs = Object.entries(t.status)
+    .map(([k, v]) => `<p class="form-status-msg ${k === 'sent' ? 'is-success' : 'is-error'}" id="status-${k}">${esc(v)}</p>`).join('');
   const field = (id, name, label, hint, error, input) => `<div class="field">
 <label for="f-${id}">${esc(label)}</label>
 <p class="hint" id="f-${id}-hint">${esc(hint)}</p>
@@ -386,7 +389,7 @@ ${t.privacy.map((p) => `<p>${esc(p)}</p>`).join('\n')}
 </div>
 <section class="card form-card" id="form" aria-labelledby="form-title">
 <h2 id="form-title">${esc(t.formTitle)}</h2>
-<div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"${statusAttrs}></div>
+<div id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"${statusAttrs}>${statusMsgs}</div>
 <p class="hint">${esc(t.requiredNote)}</p>
 <form id="contact-form" class="contact-form" action="/contact.php" method="post" accept-charset="UTF-8" data-error-summary="${esc(t.errors.summary)}">
 <input type="hidden" name="lang" value="${lang}">

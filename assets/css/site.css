@@ -583,6 +583,13 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: 3px solid va
 }
 .form-status.is-success { border-color: var(--sun); background: #ffc93c1a; }
 .form-status.is-error { border-color: var(--coral); background: #ff5e7e1a; }
+/* No-JS fallback: only the message named by the URL fragment (#status-<code>) is shown.
+   site.js replaces these children with plain text, so the rules below no longer match then. */
+.form-status-msg { margin: 0; scroll-margin-top: 8rem; }
+.form-status-msg:not(:target) { display: none; }
+.form-status:has(> .form-status-msg):not(:has(> .form-status-msg:target)) { display: none; }
+.form-status:has(> .form-status-msg.is-success:target) { border-color: var(--sun); background: #ffc93c1a; }
+.form-status:has(> .form-status-msg.is-error:target) { border-color: var(--coral); background: #ff5e7e1a; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ------------------------------------------------------------ root chooser + 404 */

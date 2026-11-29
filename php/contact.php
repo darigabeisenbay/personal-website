@@ -4,7 +4,8 @@
  *
  *  GET  /contact.php?token=1  -> {"ts": "<base64(timestamp)>.<hmac-sha256>"} (Cache-Control: no-store)
  *  POST /contact.php          -> validates, applies anti-spam, stores the message,
- *                                303 redirect to /<lang>/contact.html?status=sent|invalid|spam|limit|error#form
+ *                                303 redirect to /<lang>/contact.html?status=<code>#status-<code>
+ *                                (<code> = sent|invalid|spam|limit|error)
  *  anything else              -> 405
  *
  * Storage (HTTP access denied by private-data/.htaccess):
@@ -85,7 +86,8 @@ function check_token(string $token, string $secret): string
 function redirect_status(string $lang, string $status): void
 {
     header('Cache-Control: no-store');
-    header('Location: /' . $lang . '/contact.html?status=' . $status . '#form', true, 303);
+    // The fragment lets the static page show the matching message via CSS :target when JavaScript is off.
+    header('Location: /' . $lang . '/contact.html?status=' . $status . '#status-' . $status, true, 303);
     exit;
 }
 
