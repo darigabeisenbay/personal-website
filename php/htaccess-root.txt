@@ -1,0 +1,64 @@
+# Root .htaccess – copied to dist/.htaccess by src/build.mjs
+AddDefaultCharset UTF-8
+Options -Indexes
+DirectoryIndex index.html
+
+# Custom error page (language-neutral, links to KK/RU/EN)
+ErrorDocument 404 /404.html
+
+# Localized 404 pages for URLs below /kk/, /ru/, /en/ (Apache 2.4 <If>; ignored where mod_version is missing)
+<IfModule mod_version.c>
+  <IfVersion >= 2.4>
+    <If "%{REQUEST_URI} =~ m#^/kk/#">
+      ErrorDocument 404 /kk/404.html
+    </If>
+    <If "%{REQUEST_URI} =~ m#^/ru/#">
+      ErrorDocument 404 /ru/404.html
+    </If>
+    <If "%{REQUEST_URI} =~ m#^/en/#">
+      ErrorDocument 404 /en/404.html
+    </If>
+  </IfVersion>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS (also behind a proxy that sets X-Forwarded-Proto)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Deny dotfiles and dot-folders (except /.well-known/, needed for certificates)
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+
+  # Never serve the private data folder
+  RewriteRule ^private-data(/|$) - [F,L]
+</IfModule>
+
+# Fallback dotfile protection without mod_rewrite
+<FilesMatch "^\.">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+  <FilesMatch "\.(css|js|jpg|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

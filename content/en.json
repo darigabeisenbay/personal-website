@@ -1,0 +1,238 @@
+{
+  "lang": {
+    "code": "en",
+    "name": "English",
+    "short": "EN"
+  },
+  "common": {
+    "siteName": "Dariga",
+    "homeLinkLabel": "Dariga – home page",
+    "skip": "Skip to main content",
+    "navLabel": "Main navigation",
+    "menu": "Menu",
+    "langLabel": "Language",
+    "newTab": "(opens in a new tab)",
+    "footerNavLabel": "Footer navigation",
+    "footerText": "Personal website of Dariga, a student at KBTU in Almaty.",
+    "privacy": "Privacy",
+    "rights": "Code: MIT licence. Texts and photos: all rights reserved."
+  },
+  "nav": {
+    "index": "Home",
+    "education": "Education",
+    "projects": "Projects",
+    "life": "Life",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "root": {
+    "choose": "Choose a language",
+    "button": "English",
+    "continue": "Continue in English",
+    "notFound": "This page does not exist.",
+    "notFoundLink": "Go to the English version"
+  },
+  "home": {
+    "title": "Dariga – student at KBTU",
+    "description": "Personal website of Dariga, a 3rd-year Computer Systems and Software student at KBTU in Almaty: education, projects, life and plans.",
+    "kicker": "Personal website",
+    "h1": "Hi, I'm Dariga",
+    "intro": "I am a 3rd-year student at the Kazakh-British Technical University (KBTU) in Almaty.",
+    "tags": ["KBTU", "Computer Systems and Software", "3rd year"],
+    "lead": "Here you can read about my education, my projects, what I do outside my studies and my plans.",
+    "ctaProjects": "See my projects",
+    "ctaContact": "Contact me",
+    "photoAlt": "Dariga smiling – a selfie in a grey KBTU polo shirt with a KBTU lanyard.",
+    "sectionsTitle": "On this site",
+    "cards": {
+      "education": {
+        "text": "KBTU, school No. 40 with the gold medal “Altyn Belgi”, my UNT certificate and the subjects I have completed.",
+        "link": "Read about my education"
+      },
+      "projects": {
+        "text": "WeatherBot, Smart Campus, CurrencyConverter and this website.",
+        "link": "See the projects"
+      },
+      "life": {
+        "text": "Reading books, drawing architectural buildings, volunteering and mentoring at KBTU.",
+        "link": "Read about my life"
+      }
+    },
+    "plansTitle": "Plans",
+    "plansText": "Studying in Europe · a career in big tech",
+    "plansLink": "Read more about my plans"
+  },
+  "education": {
+    "title": "Education – Dariga",
+    "description": "Dariga's education: KBTU, Computer Systems and Software, school No. 40 with the gold medal Altyn Belgi, the UNT certificate and completed subjects.",
+    "h1": "Education",
+    "intro": "Where I study, where I finished school and which subjects I have completed.",
+    "universityTitle": "University",
+    "universityName": "Kazakh-British Technical University (KBTU), Almaty",
+    "majorLabel": "Major",
+    "major": "Computer Systems and Software",
+    "yearLabel": "Year",
+    "year": "3rd year (entered in 2024)",
+    "schoolTitle": "School",
+    "schoolText": "Secondary school No. 40, Almaty Region. I graduated in 2024 with the gold medal “Altyn Belgi”.",
+    "achievementsTitle": "Achievements",
+    "altynTitle": "Gold medal “Altyn Belgi”",
+    "altynText": "I received the gold medal “Altyn Belgi” when I graduated from school No. 40 in 2024.",
+    "awardTitle": "UNT certificate – 133 points",
+    "awardText": "A certificate for 50,000 ₸ from the JUZ40 education centre for scoring 133 points on the UNT (Unified National Testing) in the informatics–mathematics profile.",
+    "awardAlt": "Dariga holding a large blue JUZ40 certificate for 50,000 tenge with the number 133 on it. The face of the person next to her, the people in the background and the signature are blurred.",
+    "awardCaption": "Me with the JUZ40 certificate. The faces of the other people and the signature are blurred.",
+    "subjectsTitle": "Completed subjects",
+    "subjects": [
+      {
+        "name": "Principles of Programming",
+        "text": "My first programming course: the basics of programming in C++."
+      },
+      {
+        "name": "Object-Oriented Programming",
+        "text": "OOP from zero up to the system design of projects. The course ended with a project that brought everything together."
+      },
+      {
+        "name": "Databases",
+        "text": "Working with databases, from basic queries to complex topics such as transactions."
+      },
+      {
+        "name": "Web Programming",
+        "text": "Both frontend and backend – a good start on the way to full-stack development."
+      },
+      {
+        "name": "Algorithms and Data Structures",
+        "text": "One of the hardest courses: efficiency, solving different types of problems and reducing running time."
+      }
+    ]
+  },
+  "projects": {
+    "title": "Projects – Dariga",
+    "description": "Dariga's projects: WeatherBot (Telegram bot in Python), Smart Campus room availability checker (Node.js), CurrencyConverter (Java) and this website.",
+    "h1": "Projects",
+    "intro": "Projects I have built, with their tech stacks.",
+    "stackLabel": "Tech stack",
+    "repoLink": "Source code on GitHub",
+    "notPublic": "Source not public yet",
+    "items": {
+      "weatherbot": {
+        "name": "WeatherBot",
+        "text": "A Telegram bot that shows the current weather for a city, a 5-day forecast and the weather for a shared geolocation, with quick city selection. It runs in Docker with docker-compose.",
+        "stack": ["Python", "aiogram 3", "aiohttp", "OpenWeatherMap API", "Docker", "docker-compose"],
+        "url": "https://github.com/darigabeisenbay/WeatherBot"
+      },
+      "smartcampus": {
+        "name": "Smart Campus – Room Availability Checker",
+        "text": "Checks room availability with deterministic booking rules that return reason codes. It is written in Node.js without npm dependencies and tested with node:test. It also has an optional LLM “explain” feature with server-side validation.",
+        "stack": ["Node.js", "node:test", "no npm dependencies", "optional LLM"],
+        "url": "https://github.com/darigabeisenbay/smartCampus"
+      },
+      "currency": {
+        "name": "CurrencyConverter",
+        "text": "A Java console application that converts currencies using the Open Exchange Rates API.",
+        "stack": ["Java", "Maven", "OkHttp", "org.json", "Open Exchange Rates API"]
+      },
+      "website": {
+        "name": "This website",
+        "text": "The site you are reading: pages in Kazakh, Russian and English generated by a small Node.js script without dependencies, a PHP contact form and a blueprint-style design.",
+        "stack": ["HTML", "CSS", "JavaScript", "Node.js (build)", "PHP"]
+      }
+    }
+  },
+  "life": {
+    "title": "Life – Dariga",
+    "description": "What Dariga does outside her studies: reading books, drawing architectural buildings, volunteering in social projects and mentoring at KBTU.",
+    "h1": "Life outside lectures",
+    "intro": "What I do when I am not studying.",
+    "hobbiesTitle": "Hobbies",
+    "reading": {
+      "title": "Reading books",
+      "text": "I like reading books in my free time."
+    },
+    "drawing": {
+      "title": "Drawing architectural buildings",
+      "text": "I draw architectural buildings – that is why this website looks like a blueprint."
+    },
+    "communityTitle": "Volunteering and mentoring",
+    "volunteering": {
+      "title": "Volunteering",
+      "text": "In my free time I volunteer in various social projects."
+    },
+    "mentoring": {
+      "title": "Mentoring",
+      "text": "I am currently a mentor at KBTU."
+    }
+  },
+  "plans": {
+    "title": "Plans – Dariga",
+    "description": "Dariga's plans: to continue studying in her field in Europe and to build a career in a big-tech company.",
+    "h1": "Plans",
+    "intro": "Where I want to go next.",
+    "europe": {
+      "title": "Studying in Europe",
+      "text": "I want to continue studying in my field abroad, in Europe. I am already preparing the documents."
+    },
+    "career": {
+      "title": "A career in big tech",
+      "text": "I want to build a career in a big-tech company."
+    },
+    "nextTitle": "Right now",
+    "next": [
+      "I am preparing the documents for studying in Europe.",
+      "I am in my 3rd year at KBTU, studying Computer Systems and Software."
+    ],
+    "ctaText": "Want to talk about studying or working together?",
+    "ctaLink": "Write to me"
+  },
+  "contact": {
+    "title": "Contact – Dariga",
+    "description": "Contact Dariga via LinkedIn, GitHub or the contact form on this website.",
+    "h1": "Contact",
+    "intro": "You can find me on LinkedIn and GitHub or write me a message using the form.",
+    "profilesTitle": "Profiles",
+    "linkedin": {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/dariga-beisenbay-650831403"
+    },
+    "github": {
+      "label": "GitHub",
+      "url": "https://github.com/darigabeisenbay"
+    },
+    "formTitle": "Write me a message",
+    "requiredNote": "All fields are required.",
+    "nameLabel": "Your name",
+    "nameHint": "2–60 characters.",
+    "contactLabel": "E-mail or Telegram",
+    "contactHint": "An e-mail address (name@example.com) or a Telegram username (@username), 3–100 characters.",
+    "messageLabel": "Message",
+    "messageHint": "10–1000 characters.",
+    "honeypotLabel": "Leave this field empty",
+    "submit": "Send message",
+    "errors": {
+      "summary": "Please correct the highlighted fields.",
+      "name": "Please enter your name (2–60 characters).",
+      "contact": "Please enter an e-mail address or a Telegram username starting with @ (3–100 characters).",
+      "message": "Please write a message of 10–1000 characters."
+    },
+    "status": {
+      "sent": "Thank you! Your message has been sent.",
+      "invalid": "The message was not sent: please check that all fields are filled in correctly.",
+      "spam": "The message could not be accepted. Please reload the page, wait a few seconds and try again.",
+      "limit": "Too many messages have been sent from your network. Please try again in 10 minutes.",
+      "error": "Something went wrong on the server. Please try again later or write to me on LinkedIn."
+    },
+    "privacyTitle": "Privacy",
+    "privacy": [
+      "The form stores only your name, the contact you enter, your message, the page language and the time of sending. Messages are kept in a protected file on this website's hosting, read only by me and never published or passed on.",
+      "To limit spam, your IP address is stored only as a salted hash. This website uses no cookies, no analytics and no third-party services.",
+      "If you want your message to be deleted, tell me via the form, LinkedIn or GitHub."
+    ]
+  },
+  "notFound": {
+    "title": "Page not found – Dariga",
+    "description": "This page does not exist.",
+    "h1": "Page not found",
+    "text": "This page does not exist or has been moved. The blueprint for it has not been drawn yet.",
+    "homeLink": "Go to the home page"
+  }
+}
