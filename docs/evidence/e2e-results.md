@@ -2,7 +2,7 @@
 
 - Suite: `tests/e2e/run_e2e.py` (Python + Playwright/Chromium)
 - Base URL: `http://127.0.0.1:8090` (local (php -S, no .htaccess))
-- Run: 2026-11-29T21:03:13+00:00, 191.5 s
+- Run: 2026-11-30T17:46:27+00:00, 178.5 s
 - Summary: N/A 1, PASS 19, SKIP 3
 
 | ID | Title | Covers | Result | Observation |
@@ -22,11 +22,11 @@
 | T-13 | Keyboard: skip link is the first focusable element and moves focus to main; visible :focus-visible style on every focusable element | NFR-03, AC-10 | **PASS** | 23 pages: first Tab = visible skip link to #main, Enter moves focus to <main>, next Tab stays in main; 498 focus stops all show an outline/box-shadow via :focus-visible |
 | T-14 | Text contrast >= 4.5:1 (3:1 for large text) for all visible text nodes against the nearest solid background | NFR-03 | **PASS** | 1893 visible text nodes on 23 pages at 1280 and 375 px (mobile menu open) all pass; worst 5.77:1 = '02' (#ff5e7e on #111a3d, 32px, large) on /kk/education.html @1280px |
 | T-15 | Touch targets >= 24x24 CSS px for all visible interactive elements at 375 and 1280 px | NFR-01, NFR-03 (WCAG 2.5.8) | **PASS** | 967 targets on 23 pages at 375 and 1280 px are >= 24x24 px (smallest side 26.3 px (a "Life" on /en/index.html @375px)); 6 inline links in sentences are exempt under WCAG 2.5.8 |
-| T-16 | prefers-reduced-motion: reduce -> no running animations, drawings and content fully visible | FR-13, AC-13, NFR-03 | **PASS** | 23 pages with reduced motion: document.getAnimations() has no running/pending animation (also after scroll + pointer move), all .reveal blocks opaque, all line drawings complete (control: 29 animations run on /en/index.html without the setting) |
+| T-16 | prefers-reduced-motion: reduce -> no running animations, drawings and content fully visible | FR-13, AC-13, NFR-03 | **PASS** | 23 pages with reduced motion: document.getAnimations() has no running/pending animation (also after scroll + pointer move), all .reveal blocks opaque, all line drawings complete (control: 34 animations run on /en/index.html without the setting) |
 | T-17 | Localized 404 pages exist in KK/RU/EN (+ neutral root 404) with a link home | FR-14 | **PASS** | kk/ru/en 404.html: correct lang + localized title + header nav + link to the home page of the same language; /404.html links to all three homes and uses only root-absolute URLs |
 | T-18 | Unknown URL returns HTTP 404 with the custom 404 page and a link home (Apache ErrorDocument) | FR-14 | **N/A** | N/A locally: php -S returns 404 with its built-in page for /this-page-does-not-exist-e2e.html (no ErrorDocument); re-run against the deployed site |
 | T-19 | contact.php rejects GET (and other non-POST methods) with 405 + Allow: POST | FR-09, NFR-05 | **PASS** | GET/PUT/DELETE /contact.php -> 405 with Allow: POST; GET ?token=1 -> 200 signed token, no-store |
 | T-20 | HTTP -> HTTPS redirect (deployed only) | AC-15, NFR-05 | **SKIP** | deployed-only: local php -S has no TLS and ignores .htaccess |
 | T-21 | Private storage not reachable: private-data/messages.jsonl, secret.php, rl files, dotfiles -> 403/404 (deployed only) | AC-09, NFR-05, R-01 | **SKIP** | deployed-only: php -S ignores .htaccess and would serve private-data/ (checked on the host) |
 | T-22 | Security headers present: CSP, X-Content-Type-Options, Referrer-Policy (+ X-Frame-Options, HSTS) (deployed only) | NFR-05 | **SKIP** | deployed-only: headers are set by .htaccess (mod_headers), which php -S ignores |
-| T-23 | Performance budget per page: transfer <= 1 MB, JS <= 50 KB, HTML+CSS+JS <= 150 KB, no third-party requests | NFR-06, NFR-04, AC-12 (partial) | **PASS** | 19 pages, all requests same-origin; largest /ru/education.html = 107 KB in 4 requests (JS 6.4 KB, HTML+CSS+JS 41 KB, uncompressed: php -S sends no gzip). Lighthouse score/LCP not measurable here |
+| T-23 | Performance budget per page: transfer <= 1 MB, JS <= 50 KB, HTML+CSS+JS <= 150 KB, no third-party requests | NFR-06, NFR-04, AC-12 (partial) | **PASS** | 19 pages, all requests same-origin; largest /ru/education.html = 109 KB in 4 requests (JS 7.8 KB, HTML+CSS+JS 42 KB, uncompressed: php -S sends no gzip). Lighthouse score/LCP not measurable here |

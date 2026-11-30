@@ -10,8 +10,11 @@
  *
  * Storage (HTTP access denied by private-data/.htaccess):
  *  private-data/secret.php      random 32-byte secret, created on first use
- *  private-data/messages.jsonl  one JSON object per line, capped at 1 MB
- *  private-data/rl-<hash>.json  rate-limit timestamps per sha256(ip + secret)
+ *  private-data/messages.jsonl  one JSON object per line; rotated at 1 MB (max. 5 archived files)
+ *  private-data/rl-<hash>.json  rate-limit timestamps per sha256(ip or IPv6 /64 + secret); deleted after 1 day
+ *  private-data/rl-global.json  site-wide limit (all visitors together)
+ *
+ * Cross-site posts (Sec-Fetch-Site: cross-site, or an Origin of another host) are rejected (review R-04).
  *
  * User input is never echoed back.
  */
@@ -25,7 +28,11 @@ const TOKEN_MAX_AGE  = 7200;       // 2 hours
 const RL_WINDOW      = 600;        // 10 minutes
 const RL_MAX         = 3;          // messages per window with a valid token
 const RL_MAX_NOTOKEN = 1;          // stricter limit when no token was sent (JavaScript off)
-const MAX_FILE_BYTES = 1048576;    // 1 MB cap for messages.jsonl
+const MAX_FILE_BYTES = 1048576;    // rotate messages.jsonl at 1 MB
+const MAX_ARCHIVES   = 5;          // keep at most 5 rotated files (≈ 6 MB in total)
+const GLOBAL_WINDOW  = 3600;       // site-wide limit: ...
+const GLOBAL_MAX     = 30;         // ... 30 messages per hour from all visitors together
+const RL_FILE_TTL    = 86400;      // rate-limit files older than 1 day are deleted
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -122,13 +129,51 @@ function contact_ok(string $v): bool
     return filter_var($v, FILTER_VALIDATE_EMAIL) !== false;
 }
 
-/**
- * Rate limit per hashed IP. Returns true if the message may be stored and records it.
- */
-function rate_limit_allows(string $secret, int $max): bool
+/** Rate-limit key: the IPv4 address, or the /64 network of an IPv6 address (one home network = one key). */
+function client_key(): string
 {
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-    $file = DATA_DIR . '/rl-' . hash('sha256', $ip . $secret) . '.json';
+    $bin = @inet_pton($ip);
+    if ($bin !== false && strlen($bin) === 16) {
+        return 'v6:' . bin2hex(substr($bin, 0, 8));
+    }
+    return $ip;
+}
+
+/** True when the browser says the POST came from another site (CSRF-style abuse of visitors' browsers). */
+function is_cross_site(): bool
+{
+    $site = (string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '');
+    if ($site === 'cross-site') {
+        return true;
+    }
+    $origin = (string) ($_SERVER['HTTP_ORIGIN'] ?? '');
+    if ($origin !== '' && $origin !== 'null') {
+        $host = parse_url($origin, PHP_URL_HOST);
+        $self = strtolower(preg_replace('/:\d+$/', '', (string) ($_SERVER['HTTP_HOST'] ?? '')));
+        return !is_string($host) || strtolower($host) !== $self;
+    }
+    return false;
+}
+
+/** Delete rate-limit files that have not been touched for a day (runs on ~5 % of posts). */
+function cleanup_rate_files(): void
+{
+    if (random_int(1, 20) !== 1) {
+        return;
+    }
+    foreach (glob(DATA_DIR . '/rl-*.json') ?: [] as $f) {
+        if (basename($f) !== 'rl-global.json' && @filemtime($f) < time() - RL_FILE_TTL) {
+            @unlink($f);
+        }
+    }
+}
+
+/**
+ * Sliding-window rate limit stored in one locked file. Returns true if allowed and records the hit.
+ */
+function rate_limit_allows(string $file, int $max, int $window): bool
+{
     $fh = @fopen($file, 'c+');
     if ($fh === false) {
         throw new RuntimeException('cannot open rate-limit file');
@@ -138,7 +183,7 @@ function rate_limit_allows(string $secret, int $max): bool
         $raw = stream_get_contents($fh);
         $list = json_decode($raw === false || $raw === '' ? '[]' : $raw, true);
         $now = time();
-        $list = array_values(array_filter(is_array($list) ? $list : [], static fn ($t) => is_int($t) && $t > $now - RL_WINDOW));
+        $list = array_values(array_filter(is_array($list) ? $list : [], static fn ($t) => is_int($t) && $t > $now - $window));
         if (count($list) >= $max) {
             return false;
         }
@@ -154,7 +199,16 @@ function rate_limit_allows(string $secret, int $max): bool
     }
 }
 
-/** Append one JSON line with an exclusive lock; refuses to grow the file past 1 MB. */
+/** Rotate a full messages file to messages-<UTC time>.jsonl; false if MAX_ARCHIVES is reached. */
+function rotate_messages(string $file): bool
+{
+    if (count(glob(DATA_DIR . '/messages-*.jsonl') ?: []) >= MAX_ARCHIVES) {
+        return false;
+    }
+    return @rename($file, DATA_DIR . '/messages-' . gmdate('Ymd-His') . '.jsonl');
+}
+
+/** Append one JSON line with an exclusive lock; rotates the file at 1 MB instead of refusing new messages. */
 function store_message(array $record): bool
 {
     $line = json_encode($record, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n";
@@ -174,14 +228,19 @@ function store_message(array $record): bool
         clearstatcache(true, $file);
         $size = fstat($fh)['size'] ?? 0;
         if ($size + strlen($line) > MAX_FILE_BYTES) {
-            return false;
+            flock($fh, LOCK_UN);
+            fclose($fh);
+            $fh = null;
+            return rotate_messages($file) && store_message($record);
         }
         $ok = fwrite($fh, $line) === strlen($line);
         fflush($fh);
         return $ok;
     } finally {
-        flock($fh, LOCK_UN);
-        fclose($fh);
+        if ($fh !== null) {
+            flock($fh, LOCK_UN);
+            fclose($fh);
+        }
     }
 }
 
@@ -215,6 +274,11 @@ if (!is_string($lang) || !in_array($lang, LANGS, true)) {
 }
 
 try {
+    // Posts triggered from other websites are not accepted (review R-04).
+    if (is_cross_site()) {
+        redirect_status($lang, 'spam');
+    }
+
     // Honeypot: real visitors never see or fill this field.
     $honeypot = $_POST['website'] ?? '';
     if (!is_string($honeypot) || $honeypot !== '') {
@@ -239,7 +303,11 @@ try {
         redirect_status($lang, 'spam');
     }
 
-    if (!rate_limit_allows($secret, $tokenState === 'ok' ? RL_MAX : RL_MAX_NOTOKEN)) {
+    // A missing token is allowed so the form works without JavaScript (FR-11), but such posts get the stricter limit.
+    cleanup_rate_files();
+    $perClient = DATA_DIR . '/rl-' . hash('sha256', client_key() . $secret) . '.json';
+    if (!rate_limit_allows($perClient, $tokenState === 'ok' ? RL_MAX : RL_MAX_NOTOKEN, RL_WINDOW)
+        || !rate_limit_allows(DATA_DIR . '/rl-global.json', GLOBAL_MAX, GLOBAL_WINDOW)) {
         redirect_status($lang, 'limit');
     }
 

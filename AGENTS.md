@@ -52,7 +52,7 @@ Full list: [`docs/requirements.md`](docs/requirements.md) (FR-01…FR-14, NFR-01
 - commit secrets, `private-data/` contents, `secret.php`, stored messages or hosting passwords;
 - add trackers, analytics, cookies, ads, third-party fonts/scripts/CDNs or frameworks/dependencies;
 - link the CurrencyConverter repository (it contains a hard-coded API key) – describe it without a link;
-- publish grades, GPA, transcripts, documents, phone number, address, personal e-mail, date of birth or the surname
+- publish grades, GPA, transcripts, documents, phone number, address, personal e-mail, date of birth or the surname in page text (the surname printed on the certificate in `ent-award.jpg` is an accepted owner decision, see docs/brief.md)
   outside the LinkedIn/GitHub URLs;
 - use PHP `mail()` or anything that needs Node.js on the server;
 - add a login or any cosmetic authentication.

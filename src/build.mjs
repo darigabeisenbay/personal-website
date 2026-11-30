@@ -4,9 +4,11 @@
 // Exits with code 1 if the language files do not have identical key structures.
 
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { LANGS, PAGES, renderPage, renderRootIndex, renderRoot404 } from './templates.mjs';
+import { ASSET } from './lib/site.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -89,6 +91,14 @@ export async function build({ quiet = false } = {}) {
   }
 
   const site = (process.env.SITE_URL || '').trim();
+  if (!site) {
+    console.warn('warning: SITE_URL is not set – hreflang links are relative and no canonical link is written. ' +
+      'For the release build run: SITE_URL=https://<subdomain> node src/build.mjs');
+  }
+  ASSET.v = createHash('sha256')
+    .update(await readFile(join(ROOT, 'assets/css/site.css')))
+    .update(await readFile(join(ROOT, 'assets/js/site.js')))
+    .digest('hex').slice(0, 10);
   const year = new Date().getFullYear();
   for (const l of LANGS) {
     Object.defineProperty(contents[l], '__all', { value: contents, enumerable: false });

@@ -32,7 +32,7 @@ The site is a **static site generated at build time** plus one small PHP endpoin
 |---|---|---|
 | `content/kk.json`, `ru.json`, `en.json` | All visible text and metadata of one language (same keys in every file) | JSON (UTF-8) |
 | `src/build.mjs` | Reads the content files + templates and writes `dist/<lang>/<page>.html`; fails the build if a key is missing in any language | Node 22, no dependencies (runs only on the developer's machine) |
-| `src/templates.mjs` | Page layout, header/nav/footer, one function per page; escapes all text | JavaScript template literals |
+| `src/templates.mjs` → `src/lib/`, `src/partials/`, `src/pages/` | Thin entry point re-exporting `renderPage()`; `lib/html.mjs` (escaping), `partials/` (layout, header, footer, nav, drawings, picture), `pages/` (one module per page) – split during refactoring E05 | JavaScript template literals |
 | `assets/css/site.css` | Design tokens (colours, spacing), layout, components, animations, reduced-motion rules | plain CSS (custom properties, `@property`, grid) |
 | `assets/js/site.js` | Progressive enhancement only: mobile menu, scroll reveals, pointer-light effect, client-side form validation with localized messages, remembering the language | vanilla JS, < 10 KB |
 | `php/contact.php` | Validates the form server-side, anti-spam (honeypot, signed time token, rate limit), stores the message, redirects with a status | PHP 8, no framework, no database |
@@ -51,8 +51,10 @@ The root page `/` offers the three languages; when JavaScript is available it al
 ### Storage approach
 - **Content**: version-controlled JSON files – content is separated from presentation (templates/CSS).
 - **Messages**: `private-data/messages.jsonl`, one JSON object per line (time, lang, name, contact, message). File locking with
-  `flock`; the file is capped at 1 MB. The folder has its own `.htaccess` with `Require all denied`.
-- **Rate limit**: `private-data/rl-<sha256(ip+secret)>.json` (IP only as salted hash), max. 3 messages per 10 minutes.
+  `flock`; rotated at 1 MB, at most 5 archived files. The folder has its own `.htaccess` with `Require all denied`.
+- **Rate limit**: `private-data/rl-<sha256(ip or IPv6 /64 + secret)>.json` (IP only as salted hash), max. 3 messages per 10 minutes
+  (1 without the JS token), plus a site-wide limit of 30 messages per hour; files older than a day are removed. Cross-site posts
+  (`Sec-Fetch-Site: cross-site` or a foreign `Origin`) are rejected.
 - **Secret** for signing the form's time token: generated on first request with `random_bytes(32)` into `private-data/secret.php`
   – never in the repository.
 - No database, no cookies, no third-party services or trackers.

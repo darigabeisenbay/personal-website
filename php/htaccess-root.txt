@@ -55,8 +55,9 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
-  <FilesMatch "\.(css|js|jpg|svg)$">
+  <FilesMatch "\.(css|js|jpg|jpeg|webp|png|svg)$">
     Header set Cache-Control "public, max-age=604800"
+    # site.css and site.js are requested with ?v=<content hash>, so a redeploy is picked up immediately (review R-11)
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"

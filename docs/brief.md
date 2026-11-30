@@ -19,7 +19,7 @@ ONLY the facts below. Do not invent achievements, grades, dates, employers, skil
 ## Owner facts (provided by the owner on 2026-11-30)
 | Topic | Fact |
 |---|---|
-| Name on site | Дариға (KK) / Дарига (RU) / Dariga (EN). Surname appears only inside the public LinkedIn/GitHub URLs. |
+| Name on site | Дариға (KK) / Дарига (RU) / Dariga (EN). Surname is not written in page text; it appears only inside the public LinkedIn/GitHub URLs and printed on the UNT certificate in `ent-award.jpg` (owner's decision 2026-11-30 – she published this photo deliberately; review R-10). |
 | University | KBTU – Kazakh-British Technical University (Almaty) |
 | Major | Computer Systems and Software (EN) / Вычислительная техника и программное обеспечение (RU) / Есептеу техникасы және бағдарламалық қамтамасыз ету (KK) |
 | Year | 3rd year (entered 2024) |

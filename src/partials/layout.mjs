@@ -1,6 +1,6 @@
 // Document shell (<head> with meta, hreflang, canonical) and the page frame around <main>.
 import { esc } from '../lib/html.mjs';
-import { LANGS, PAGE_KEY, fullUrl, pageUrl } from '../lib/site.mjs';
+import { ASSET, LANGS, PAGE_KEY, fullUrl, pageUrl } from '../lib/site.mjs';
 import { backdrop } from './drawings.mjs';
 import { footer } from './footer.mjs';
 import { header } from './header.mjs';
@@ -17,8 +17,8 @@ export function documentShell({ lang, title, description, alternates = '', canon
 ${robots ? `<meta name="robots" content="${esc(robots)}">\n` : ''}<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b1026">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}${alternates}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/site.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=${esc(ASSET.v)}">
+<script src="/assets/js/site.js?v=${esc(ASSET.v)}"></script>
 </head>
 <body${bodyAttrs}>
 ${body}

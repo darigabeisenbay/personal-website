@@ -4,9 +4,9 @@ import { pageUrl } from '../lib/site.mjs';
 import { ICONS } from './drawings.mjs';
 import { langLinks, pageLinks } from './nav.mjs';
 
-/** Language switch: short code visible, full language name for screen readers. */
+/** Language switch: visible short code is part of the accessible name (WCAG 2.5.3, review R-08) + full name. */
 function langSwitch(c, page) {
-  const items = langLinks(c, page, (o) => `<span aria-hidden="true">${esc(o.lang.short)}</span><span class="visually-hidden">${esc(o.lang.name)}</span>`)
+  const items = langLinks(c, page, (o) => `<span>${esc(o.lang.short)}</span><span class="visually-hidden" lang="${esc(o.lang.code)}"> – ${esc(o.lang.name)}</span>`)
     .map((a) => `<li>${a}</li>`).join('');
   return `<nav class="lang-switch" aria-label="${esc(c.common.langLabel)}"><ul>${items}</ul></nav>`;
 }

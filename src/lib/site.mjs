@@ -23,3 +23,6 @@ export function pageUrl(lang, page) {
 export function fullUrl(site, path) {
   return site ? site.replace(/\/+$/, '') + path : path;
 }
+
+/** Cache-busting version of site.css/site.js, set by build.mjs from a content hash (review R-11). */
+export const ASSET = { v: 'dev' };

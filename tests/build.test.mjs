@@ -190,3 +190,30 @@ test('dist contains no secrets or stored messages', async () => {
   const files = await readdir(join(DIST, 'private-data'));
   assert.deepEqual(files.sort(), ['.htaccess']);
 });
+
+// Review R-12: images must not carry EXIF/XMP metadata (location, device) – checks JPEG APP1 segments and WebP chunks.
+test('images contain no EXIF/XMP metadata', async () => {
+  const dir = join(ROOT, 'assets', 'img');
+  const files = (await readdir(dir)).filter((f) => /\.(jpe?g|webp)$/i.test(f));
+  assert.ok(files.length >= 2, 'expected images in assets/img');
+  for (const f of files) {
+    const b = await readFile(join(dir, f));
+    if (/\.webp$/i.test(f)) {
+      for (let i = 12; i + 8 <= b.length;) {
+        const id = b.toString('ascii', i, i + 4);
+        assert.ok(id !== 'EXIF' && id !== 'XMP ', `${f}: ${id} chunk found`);
+        const size = b.readUInt32LE(i + 4);
+        i += 8 + size + (size % 2);
+      }
+    } else {
+      assert.equal(b.readUInt16BE(0), 0xffd8, `${f}: not a JPEG`);
+      for (let i = 2; i + 4 <= b.length;) {
+        const marker = b.readUInt16BE(i);
+        if (marker === 0xffda) break; // start of scan – no more metadata segments
+        const len = b.readUInt16BE(i + 2);
+        if (marker === 0xffe1) assert.fail(`${f}: APP1 (EXIF/XMP) segment found`);
+        i += 2 + len;
+      }
+    }
+  }
+});

@@ -1,0 +1,27 @@
+[
+ [
+  "RR-04a",
+  "PASS",
+  "cross-site POST -> /en/contact.html?status=spam#status-spam"
+ ],
+ [
+  "RR-04b",
+  "PASS",
+  "same-origin POST without token -> /en/contact.html?status=sent#status-sent"
+ ],
+ [
+  "RR-01",
+  "PASS",
+  "after 1 h 31 min open -> contact.html?status=sent#status-sent"
+ ],
+ [
+  "RR-02",
+  "PASS",
+  "status box top=369 bottom=450 viewport=740 focused=True display=block target kept=True"
+ ],
+ [
+  "RR-05",
+  "PASS",
+  "browser=[False, False, False, True, True] php=[False, False, False, True, True]"
+ ]
+]

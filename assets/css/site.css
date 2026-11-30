@@ -593,6 +593,10 @@ input[type="text"]:focus-visible, textarea:focus-visible { outline: 3px solid va
 .form-status:has(> .form-status-msg):not(:has(> .form-status-msg:target)) { display: none; }
 .form-status:has(> .form-status-msg.is-success:target) { border-color: var(--sun); background: #ffc93c1a; }
 .form-status:has(> .form-status-msg.is-error:target) { border-color: var(--coral); background: #ff5e7e1a; }
+/* JS on: site.js marks the box (.has-msg) and the message (.is-shown) – works with or without the #fragment */
+#form-status.has-msg { display: block; }
+.form-status-msg.is-shown { display: block; }
+#form-status:focus { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ------------------------------------------------------------ root chooser + 404 */

@@ -94,8 +94,16 @@
       var code = new URLSearchParams(window.location.search).get('status');
       var text = code && /^(sent|invalid|spam|limit|error)$/.test(code) ? status.getAttribute('data-status-' + code) : '';
       if (text) {
-        status.className = 'form-status ' + (code === 'sent' ? 'is-success' : 'is-error');
-        status.textContent = text;
+        // Keep the pre-rendered <p id="status-…"> (the #fragment points to it) and show it, then move focus and
+        // scroll to the box so the result is seen on phones and read by screen readers (review R-02).
+        status.className = 'form-status has-msg ' + (code === 'sent' ? 'is-success' : 'is-error');
+        var msg = document.getElementById('status-' + code);
+        if (msg) { msg.classList.add('is-shown'); } else { status.textContent = text; }
+        status.setAttribute('tabindex', '-1');
+        setTimeout(function () {
+          status.focus({ preventScroll: true });
+          status.scrollIntoView({ block: 'center' });
+        }, 250);
       }
     }
     if (!form) return;
@@ -113,15 +121,25 @@
         .catch(function () { /* no token: server applies the stricter rate limit */ });
     }
     fetchToken();
+    // Refresh the token in the background so a tab left open for hours still works (review R-01).
+    setInterval(fetchToken, 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && tokenAt && Date.now() - tokenAt > 60 * 60 * 1000) fetchToken();
+    });
 
     var rules = {
       name: function (v) { return len(v) >= 2 && len(v) <= 60; },
       contact: function (v) {
         return len(v) >= 3 && len(v) <= 100 &&
-          (/^@[A-Za-z0-9_]{5,32}$/.test(v) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+          (/^@[A-Za-z0-9_]{5,32}$/.test(v) || isEmail(v.trim()));
       },
       message: function (v) { return len(v) >= 10 && len(v) <= 1000; }
     };
+    // Same rules as PHP FILTER_VALIDATE_EMAIL for the common cases (ASCII address, no "..", dotted domain) – review R-05.
+    function isEmail(v) {
+      var m = /^([A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*)@((?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63})$/.exec(v);
+      return !!m && m[1].length <= 64;
+    }
     function len(v) { return Array.from(v.trim()).length; }
 
     function check(input) {
@@ -160,11 +178,14 @@
         firstBad.focus();
         return;
       }
-      // Token older than 90 minutes (server accepts up to 2 h): fetch a fresh one first.
+      // Token older than 90 minutes (server accepts up to 2 h): fetch a fresh one first and wait until it is at
+      // least 3.1 s old, because the server rejects younger tokens as bot-like (review R-01).
       if (tokenAt && Date.now() - tokenAt > 90 * 60 * 1000) {
         e.preventDefault();
         sending = true;
-        fetchToken().then(function () { form.submit(); });
+        fetchToken().then(function () {
+          setTimeout(function () { form.submit(); }, Math.max(0, 3100 - (Date.now() - tokenAt)));
+        });
         return;
       }
       sending = true;
