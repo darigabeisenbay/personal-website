@@ -58,6 +58,7 @@ body {
 
 img, svg { max-width: 100%; }
 img { height: auto; display: block; }
+picture { display: block; }
 
 h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; letter-spacing: -.01em; }
 h1 { font-size: clamp(2.1rem, 1.4rem + 3.4vw, 4rem); font-weight: 800; }
@@ -477,6 +478,8 @@ main:focus { outline: none; }
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
   .hero-art { max-width: 420px; width: 100%; margin: 0 auto; }
+  /* one column: the -8% pull into the gutter would push the drawing past the viewport edge (T-03) */
+  .bp-hero { margin-left: 0; }
 }
 
 /* ------------------------------------------------------------ inner pages */

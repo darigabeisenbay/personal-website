@@ -18,10 +18,23 @@ Specification and process documents: [`docs/`](docs/) – [brief](docs/brief.md)
 ```
 content/kk.json ru.json en.json   all texts of the site, one file per language, identical keys
 src/build.mjs                     static site generator (Node 22, no dependencies) -> dist/
-src/templates.mjs                 layout, header/nav/language switch, footer, one function per page, esc()
+src/templates.mjs                 thin entry point: renderPage(), renderRootIndex(), renderRoot404(), re-exports
+src/lib/html.mjs                  esc(), attrs(), listItems() – escaping helpers
+src/lib/site.mjs                  LANGS, PAGES, page -> content key, pageUrl(), fullUrl()
+src/partials/layout.mjs           document shell (<head>, meta, hreflang, canonical) and page frame
+src/partials/header.mjs           logo, menu button, main navigation, language switch
+src/partials/footer.mjs           footer links, language links, copyright
+src/partials/nav.mjs              page and language link lists shared by header and footer
+src/partials/drawings.mjs         inline SVGs: icons, blueprint drawing, backdrop
+src/partials/links.mjs            external link (new tab) and arrow link
+src/partials/page-head.mjs        h1 + intro + drawing of the inner pages, 404 drawing
+src/partials/picture.mjs          <picture> with WebP srcset and JPEG fallback (image sizes)
+src/pages/*.mjs                   one file per page: home, education, projects, life, plans, contact,
+                                  not-found, root-index, root-404
+src/images.py                     generates WebP + 320 px variants of the photos (Python 3 + Pillow)
 assets/css/site.css               design tokens, layout, components, animations, reduced-motion rules
 assets/js/site.js                 progressive enhancement (menu, reveal, pointer light, form validation, token)
-assets/img/                       photos (JPEG, EXIF removed)
+assets/img/                       photos: source JPEGs (EXIF removed) + generated *.webp, *-320.webp, *-320.jpg
 php/contact.php                   form endpoint -> dist/contact.php
 php/htaccess-root.txt             -> dist/.htaccess (HTTPS redirect, security headers, 404, dotfiles)
 php/htaccess-private.txt          -> dist/private-data/.htaccess (deny all)
@@ -40,7 +53,19 @@ Build output (`dist/`, not committed): `index.html` (language chooser), `404.htm
    a different type/length in one of the languages.
 3. Use only facts from [`docs/brief.md`](docs/brief.md). Text is escaped automatically – write plain text, not HTML.
 
-Layout changes go into `src/templates.mjs` (markup) and `assets/css/site.css` (styles). No text belongs in templates or JS.
+Layout changes go into `src/partials/` (shared markup), `src/pages/` (one file per page) and `assets/css/site.css`
+(styles). No text belongs in templates or JS.
+
+## Images
+
+The photos are served as `<picture>`: WebP (full size and 320 px wide) with the JPEG as fallback. After replacing or adding
+a photo in `assets/img/`, regenerate the variants (needs Python 3 with Pillow; the source JPEGs are only read):
+
+```bash
+python3 src/images.py
+```
+
+A new photo also needs an entry in `SOURCES` (`src/images.py`) and `IMAGES` (`src/partials/picture.mjs`, size and `sizes`).
 
 ## Build, preview and test
 

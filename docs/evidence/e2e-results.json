@@ -2,12 +2,70 @@
   "suite": "tests/e2e/run_e2e.py",
   "base_url": "http://127.0.0.1:8090",
   "mode": "local (php -S, no .htaccess)",
-  "started": "2026-11-29T20:57:50+00:00",
-  "duration_s": 42.2,
+  "started": "2026-11-29T21:03:13+00:00",
+  "duration_s": 191.5,
   "summary": {
-    "PASS": 6
+    "PASS": 19,
+    "N/A": 1,
+    "SKIP": 3
   },
   "tests": [
+    {
+      "id": "T-01",
+      "title": "Navigation: every main page links to every other main page (header + footer), aria-current, click-through",
+      "covers": "FR-02, FR-05, AC-11",
+      "result": "PASS",
+      "observation": "18 pages x 6 links in header and footer present; 90 click-throughs landed on the right page with aria-current=\"page\" on the active link",
+      "duration_s": 29.3
+    },
+    {
+      "id": "T-02",
+      "title": "Language switch keeps the same page; lang attribute, translated title/description, hreflang alternates",
+      "covers": "FR-03, FR-04, AC-03, AC-04",
+      "result": "PASS",
+      "observation": "21 pages: correct lang, title = content file, meta description; 18 main pages: hreflang kk/ru/en/x-default (3 noindex 404 pages: none, by design); 36 switch clicks kept the same page and changed lang + navigation language",
+      "duration_s": 14.5
+    },
+    {
+      "id": "T-03",
+      "title": "Responsive layout at 320/375/768/1280 px: no horizontal scroll, no element outside the viewport",
+      "covers": "NFR-01, AC-11",
+      "result": "PASS",
+      "observation": "92 page/width combinations (23 pages x 4 widths): scrollWidth == viewport width, no content element beyond the viewport edge",
+      "duration_s": 10.2
+    },
+    {
+      "id": "T-04",
+      "title": "Mobile menu button (aria-expanded, aria-controls, Escape) at 375 px; full nav visible at 1280 px",
+      "covers": "FR-05, AC-10, AC-11",
+      "result": "PASS",
+      "observation": "KK/RU/EN at 375 px: button visible, aria-expanded false->true->false, 6 links shown when open, tap navigates, Escape closes and refocuses; hidden at 1280 px; without JS all 6 links visible",
+      "duration_s": 3.5
+    },
+    {
+      "id": "T-05",
+      "title": "Evidence screenshots: home (desktop 1280 + mobile 375) and contact (mobile 375) per language",
+      "covers": "NFR-01, AC-11, C-03",
+      "result": "PASS",
+      "observation": "9 full-page screenshots saved to docs/evidence/screenshots/ (home-desktop-kk.png, home-mobile-kk.png, contact-mobile-kk.png, ...)",
+      "duration_s": 37.5
+    },
+    {
+      "id": "T-06",
+      "title": "Internal link checker: every href/src on every page resolves with HTTP 200 (fragments exist)",
+      "covers": "FR-02, FR-03, FR-05, FR-14, NFR-07",
+      "result": "PASS",
+      "observation": "28 unique internal URLs (pages, CSS, JS, images, favicon) from 23 pages all returned 200; all #fragments exist on the target page",
+      "duration_s": 2.4
+    },
+    {
+      "id": "T-07",
+      "title": "External links: target=_blank with rel=noopener noreferrer + hidden 'new tab' text; CurrencyConverter not linked",
+      "covers": "FR-07, FR-12, AC-02, NFR-03",
+      "result": "PASS",
+      "observation": "12 external links (LinkedIn, GitHub, WeatherBot, Smart Campus) all have target=_blank, rel=\"noopener noreferrer\" and a hidden new-tab notice; no CurrencyConverter link",
+      "duration_s": 1.7
+    },
     {
       "id": "T-08",
       "title": "Contact form client-side validation in KK/RU/EN: localized messages, aria-invalid, aria-describedby, focus",
@@ -22,7 +80,7 @@
       "covers": "FR-09, FR-10, AC-06",
       "result": "PASS",
       "observation": "KK/RU/EN: redirect to ?status=sent, exact localized success text shown in role=status, exactly one record {time,lang,name,contact,message} stored per language",
-      "duration_s": 14.7
+      "duration_s": 14.8
     },
     {
       "id": "T-10",
@@ -38,7 +96,7 @@
       "covers": "FR-11, FR-10, AC-06",
       "result": "PASS",
       "observation": "KK/RU/EN without JS: native POST stored the message and the localized success text is visible; kk: status=sent, stored=1, visible='Рахмет! Хабарламаңыз жіберілді'; ru: status=sent, stored=1, visible='Спасибо! Ваше сообщение отправ'; en: status=sent, stored=1, visible='Thank you! Your message has be'",
-      "duration_s": 1.1
+      "duration_s": 1.2
     },
     {
       "id": "T-12",
@@ -46,7 +104,15 @@
       "covers": "NFR-03, AC-05, AC-10",
       "result": "PASS",
       "observation": "23 pages: exactly one h1, heading order without skips, 6 images all with non-empty alt, 12 form controls all labelled, header/nav/main/footer on the 21 language pages (root chooser and root 404 are a single main landmark with no content outside it)",
-      "duration_s": 1.0
+      "duration_s": 1.2
+    },
+    {
+      "id": "T-13",
+      "title": "Keyboard: skip link is the first focusable element and moves focus to main; visible :focus-visible style on every focusable element",
+      "covers": "NFR-03, AC-10",
+      "result": "PASS",
+      "observation": "23 pages: first Tab = visible skip link to #main, Enter moves focus to <main>, next Tab stays in main; 498 focus stops all show an outline/box-shadow via :focus-visible",
+      "duration_s": 10.2
     },
     {
       "id": "T-14",
@@ -54,7 +120,79 @@
       "covers": "NFR-03",
       "result": "PASS",
       "observation": "1893 visible text nodes on 23 pages at 1280 and 375 px (mobile menu open) all pass; worst 5.77:1 = '02' (#ff5e7e on #111a3d, 32px, large) on /kk/education.html @1280px",
-      "duration_s": 6.4
+      "duration_s": 6.5
+    },
+    {
+      "id": "T-15",
+      "title": "Touch targets >= 24x24 CSS px for all visible interactive elements at 375 and 1280 px",
+      "covers": "NFR-01, NFR-03 (WCAG 2.5.8)",
+      "result": "PASS",
+      "observation": "967 targets on 23 pages at 375 and 1280 px are >= 24x24 px (smallest side 26.3 px (a \"Life\" on /en/index.html @375px)); 6 inline links in sentences are exempt under WCAG 2.5.8",
+      "duration_s": 6.0
+    },
+    {
+      "id": "T-16",
+      "title": "prefers-reduced-motion: reduce -> no running animations, drawings and content fully visible",
+      "covers": "FR-13, AC-13, NFR-03",
+      "result": "PASS",
+      "observation": "23 pages with reduced motion: document.getAnimations() has no running/pending animation (also after scroll + pointer move), all .reveal blocks opaque, all line drawings complete (control: 29 animations run on /en/index.html without the setting)",
+      "duration_s": 11.1
+    },
+    {
+      "id": "T-17",
+      "title": "Localized 404 pages exist in KK/RU/EN (+ neutral root 404) with a link home",
+      "covers": "FR-14",
+      "result": "PASS",
+      "observation": "kk/ru/en 404.html: correct lang + localized title + header nav + link to the home page of the same language; /404.html links to all three homes and uses only root-absolute URLs",
+      "duration_s": 0.6
+    },
+    {
+      "id": "T-18",
+      "title": "Unknown URL returns HTTP 404 with the custom 404 page and a link home (Apache ErrorDocument)",
+      "covers": "FR-14",
+      "result": "N/A",
+      "observation": "N/A locally: php -S returns 404 with its built-in page for /this-page-does-not-exist-e2e.html (no ErrorDocument); re-run against the deployed site",
+      "duration_s": 0.0
+    },
+    {
+      "id": "T-19",
+      "title": "contact.php rejects GET (and other non-POST methods) with 405 + Allow: POST",
+      "covers": "FR-09, NFR-05",
+      "result": "PASS",
+      "observation": "GET/PUT/DELETE /contact.php -> 405 with Allow: POST; GET ?token=1 -> 200 signed token, no-store",
+      "duration_s": 0.0
+    },
+    {
+      "id": "T-20",
+      "title": "HTTP -> HTTPS redirect (deployed only)",
+      "covers": "AC-15, NFR-05",
+      "result": "SKIP",
+      "observation": "deployed-only: local php -S has no TLS and ignores .htaccess",
+      "duration_s": 0.0
+    },
+    {
+      "id": "T-21",
+      "title": "Private storage not reachable: private-data/messages.jsonl, secret.php, rl files, dotfiles -> 403/404 (deployed only)",
+      "covers": "AC-09, NFR-05, R-01",
+      "result": "SKIP",
+      "observation": "deployed-only: php -S ignores .htaccess and would serve private-data/ (checked on the host)",
+      "duration_s": 0.0
+    },
+    {
+      "id": "T-22",
+      "title": "Security headers present: CSP, X-Content-Type-Options, Referrer-Policy (+ X-Frame-Options, HSTS) (deployed only)",
+      "covers": "NFR-05",
+      "result": "SKIP",
+      "observation": "deployed-only: headers are set by .htaccess (mod_headers), which php -S ignores",
+      "duration_s": 0.0
+    },
+    {
+      "id": "T-23",
+      "title": "Performance budget per page: transfer <= 1 MB, JS <= 50 KB, HTML+CSS+JS <= 150 KB, no third-party requests",
+      "covers": "NFR-06, NFR-04, AC-12 (partial)",
+      "result": "PASS",
+      "observation": "19 pages, all requests same-origin; largest /ru/education.html = 107 KB in 4 requests (JS 6.4 KB, HTML+CSS+JS 41 KB, uncompressed: php -S sends no gzip). Lighthouse score/LCP not measurable here",
+      "duration_s": 21.2
     }
   ]
 }
