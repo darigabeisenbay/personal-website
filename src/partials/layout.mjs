@@ -14,11 +14,12 @@ export function documentShell({ lang, title, description, alternates = '', canon
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-${robots ? `<meta name="robots" content="${esc(robots)}">\n` : ''}<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1026">
+${robots ? `<meta name="robots" content="${esc(robots)}">\n` : ''}<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4ecdf">
 ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}${alternates}<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?v=${esc(ASSET.v)}">
 <script src="/assets/js/site.js?v=${esc(ASSET.v)}"></script>
+<script src="/assets/js/motion.js?v=${esc(ASSET.v)}" defer></script>
 </head>
 <body${bodyAttrs}>
 ${body}

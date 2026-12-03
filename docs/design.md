@@ -34,6 +34,7 @@ The site is a **static site generated at build time** plus one small PHP endpoin
 | `src/build.mjs` | Reads the content files + templates and writes `dist/<lang>/<page>.html`; fails the build if a key is missing in any language | Node 22, no dependencies (runs only on the developer's machine) |
 | `src/templates.mjs` → `src/lib/`, `src/partials/`, `src/pages/` | Thin entry point re-exporting `renderPage()`; `lib/html.mjs` (escaping), `partials/` (layout, header, footer, nav, drawings, picture), `pages/` (one module per page) – split during refactoring E05 | JavaScript template literals |
 | `assets/css/site.css` | Design tokens (colours, spacing), layout, components, animations, reduced-motion rules | plain CSS (custom properties, `@property`, grid) |
+| `assets/js/motion.js` | Decorative motion layer loaded with `defer`, skipped entirely with `prefers-reduced-motion`; every element it creates is `aria-hidden` | vanilla JS, < 6 KB |
 | `assets/js/site.js` | Progressive enhancement only: mobile menu, scroll reveals, pointer-light effect, client-side form validation with localized messages, remembering the language | vanilla JS, < 10 KB |
 | `php/contact.php` | Validates the form server-side, anti-spam (honeypot, signed time token, rate limit), stores the message, redirects with a status | PHP 8, no framework, no database |
 | `.htaccess` (root + private-data) | HTTPS redirect, security headers, custom 404, deny access to `private-data/` | Apache |
@@ -67,6 +68,7 @@ The root page `/` offers the three languages; when JavaScript is available it al
 | D2 | Contact messages stored in a private file by a small PHP script | Third-party form service (Formspree etc.); MySQL database of InfinityFree; `mailto:` link | No visitor data sent to a third party, no account or key, no e-mail address published; InfinityFree has no `mail()` | Owner reads messages via the File Manager/FTP; spam protection must be written by hand |
 | D3 | Plain CSS with custom properties, no CSS framework | Tailwind, Bootstrap | Small payload (performance budget), full control over the creative animations, no build pipeline for CSS | More hand-written CSS to maintain |
 | D4 | System font stack (no web fonts) | Google Fonts | No third-party requests (privacy, NFR-04), no layout shift, guaranteed Kazakh glyphs | Less typographic personality → compensated by colour and drawings |
+| D6 | Advanced effects in a separate deferred `motion.js` instead of growing `site.js` | One script; a library such as GSAP | Core behaviour (menu, form) stays small and testable; motion can fail or be skipped without affecting use; no third-party code | Two requests instead of one (both cached, versioned) |
 | D5 | Inline SVG line drawings animated with CSS (`stroke-dashoffset`) and `@property`-animated gradients | Canvas/WebGL, Lottie, GIF/video | Tiny, crisp at any size, stylable, can be stopped with `prefers-reduced-motion` | Hand-made drawings are simpler than illustrations |
 
 ## 4. Reuse and licences

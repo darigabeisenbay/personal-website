@@ -64,7 +64,18 @@
     },
     "plansTitle": "Plans",
     "plansText": "Studying in Europe · a career in a big tech company",
-    "plansLink": "Read more about my plans"
+    "plansLink": "Read more about my plans",
+    "marquee": [
+      "C++",
+      "Object-oriented programming",
+      "Databases",
+      "Web programming",
+      "Algorithms & data structures",
+      "Reading books",
+      "Sketching architecture",
+      "Volunteering",
+      "Mentoring at KBTU"
+    ]
   },
   "education": {
     "title": "Education – Dariga",

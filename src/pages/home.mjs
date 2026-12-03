@@ -27,6 +27,7 @@ ${blueprint('hero', 'bp-hero')}
 <div class="photo-frame">${picture('dariga-kbtu', { alt: t.photoAlt, fetchpriority: 'high', decoding: 'async' })}</div>
 </div>
 </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">${[0, 1].map(() => t.marquee.map((m) => `<span>${esc(m)}</span>`).join('')).join('')}</div></div>
 <section class="section" aria-labelledby="sections-title">
 <h2 id="sections-title">${esc(t.sectionsTitle)}</h2>
 <div class="cards cards-3">

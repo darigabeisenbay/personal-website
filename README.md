@@ -1,7 +1,7 @@
 # Dariga – personal website (KK · RU · EN)
 
 Personal website of Dariga, a 3rd-year Computer Systems and Software student at KBTU (Almaty), built for TSIS #01
-(Software Engineering, KBTU) through a documented vibe-coding workflow. The design concept is **"Blueprint & colour"**:
+(Software Engineering, KBTU) through a documented vibe-coding workflow. The design concept is **"Architect's sketchbook" (beige)**:
 architectural line drawings that draw themselves on blueprint paper, plus slowly drifting violet / coral / sun / cyan colour.
 
 - Static HTML pages in **Kazakh, Russian and English** (one URL per page and language, correct `lang`, hreflang alternates)
@@ -34,6 +34,7 @@ src/pages/*.mjs                   one file per page: home, education, projects, 
 src/images.py                     generates WebP + 320 px variants of the photos (Python 3 + Pillow)
 assets/css/site.css               design tokens, layout, components, animations, reduced-motion rules
 assets/js/site.js                 progressive enhancement (menu, reveal, pointer light, form validation, token)
+assets/js/motion.js               decorative motion layer (title reveal, cursor, tilt, magnetic buttons, progress line); skipped with reduced motion
 assets/img/                       photos: source JPEGs (EXIF removed) + generated *.webp, *-320.webp, *-320.jpg
 php/contact.php                   form endpoint -> dist/contact.php
 php/htaccess-root.txt             -> dist/.htaccess (HTTPS redirect, security headers, 404, dotfiles)

@@ -98,6 +98,7 @@ export async function build({ quiet = false } = {}) {
   ASSET.v = createHash('sha256')
     .update(await readFile(join(ROOT, 'assets/css/site.css')))
     .update(await readFile(join(ROOT, 'assets/js/site.js')))
+    .update(await readFile(join(ROOT, 'assets/js/motion.js')))
     .digest('hex').slice(0, 10);
   const year = new Date().getFullYear();
   for (const l of LANGS) {

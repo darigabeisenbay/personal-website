@@ -56,3 +56,11 @@ Full list: [`docs/requirements.md`](docs/requirements.md) (FR-01…FR-14, NFR-01
   outside the LinkedIn/GitHub URLs;
 - use PHP `mail()` or anything that needs Node.js on the server;
 - add a login or any cosmetic authentication.
+
+## Visual design rules (v2, owner feedback 2026-12-03)
+- Palette is warm beige/cream with terracotta, gold, rose and sage accents. **Do not use blue** anywhere in CSS or SVG.
+- Text colours must keep ≥ 4.5:1 contrast on the cream background (see the contrast note at the top of site.css); decorative
+  colours (`--*-deco`) are never used for text.
+- New animations go into `assets/js/motion.js` (decorative, deferred, aria-hidden elements only) or CSS, and must be switched
+  off by the `prefers-reduced-motion` block at the end of site.css. Inline `style=` attributes are not allowed (CSP);
+  set CSS custom properties from JS instead.

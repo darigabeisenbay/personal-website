@@ -69,7 +69,7 @@ export function blueprint(id, cls = '') {
 </svg>`;
 }
 
-/** Fixed decorative background layers (aurora colours, grid paper, pointer light). */
+/** Fixed decorative background layers (watercolour washes, pencil grid, paper grain, pointer light). */
 export function backdrop() {
-  return '<div class="backdrop" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div><div class="grid-paper"></div><div class="pointer-light"></div></div>';
+  return '<div class="backdrop" aria-hidden="true"><div class="washes"><div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div></div><div class="grid-paper"></div><div class="grain"></div><div class="pointer-light"></div></div>';
 }

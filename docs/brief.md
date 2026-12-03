@@ -35,6 +35,10 @@ ONLY the facts below. Do not invent achievements, grades, dates, employers, skil
 | Style wish | "As creative as possible": bright colours, slightly unusual colour animations. |
 
 ## Design concept (chosen)
-"Blueprint & colour": the owner draws architectural buildings, so the visual theme is an architectural blueprint (grid paper,
-line drawings that draw themselves) combined with bright, slowly shifting colour gradients (violet, coral, sun-yellow, cyan)
-on a deep navy background. All motion respects `prefers-reduced-motion`.
+Version 1 (2026-11-30): "Blueprint & colour" – deep navy blueprint with bright violet/coral/sun/cyan gradients.
+**Version 2 (2026-12-03, owner feedback):** the owner asked for a more beautiful interface, **no blue**, a **beige** palette and
+more advanced animation. New concept "Architect's sketchbook": warm cream paper with pencil grid and paper grain, sepia/terracotta
+ink drawings that draw themselves, watercolour washes (terracotta, gold, rose, sage) that slowly morph, serif headings,
+polaroid photo with tape. Advanced motion (motion.js, skipped with `prefers-reduced-motion`): word-by-word title reveal,
+inked heading underlines, scroll progress line, parallax washes, custom cursor ring, magnetic buttons, 3D card tilt with sheen,
+marquee of subjects and interests, cross-page View Transitions.
