@@ -1,0 +1,1 @@
+измени слегка сделай интерфейс прям красивым не используй синий цвет используй бежевый и добавь анимацию сделай прям addvanced site that meets all the criterias i've send you already have them and information about me

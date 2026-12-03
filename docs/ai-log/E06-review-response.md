@@ -25,7 +25,11 @@ Two problems are confirmed in a browser: after a form tab has been open more tha
   - The limit of 3 messages per 10 minutes per IP allows 432 a day, so one IP can fill the file in about 25 hours. Anyone with rotating IPs or an IPv6 /64 block (limits apply per full address) can fill it in minutes. After that every real visitor gets "error".
   - Each new IP also creates an `rl-*.json` file that is never deleted. InfinityFree limits the number of files per account; I did not verify that limit.
 - **Evidence:** the 455-message figure is computed from a real JSON line. Writing works as shown in R-01.
-- **Fix:** Group IPv6 addresses by /64 for the rate limit. Add a site-wide cap (for example N messages per hour). Clean up old `rl-*` files, or keep all counters in one locked file. When the file is full, start a new file (rotate) instead of refusing messages.
+- **Fix:**
+  - Group IPv6 addresses by /64 for the rate limit.
+  - Add a site-wide cap (for example N messages per hour).
+  - Clean up old `rl-*` files, or keep all counters in one locked file.
+  - When the file is full, start a new file (rotate) instead of refusing messages.
 - **Confidence:** Medium-High.
 
 **R-04 · Security / NFR-05 · Medium**
@@ -45,7 +49,10 @@ Two problems are confirmed in a browser: after a form tab has been open more tha
   - The browser check and the server check also disagree. The page's own check accepts `дарига@почта.рф`, `a@b..c` and `a,b@c.d`, but PHP's `FILTER_VALIDATE_EMAIL` rejects all three.
   - So users with JS on can still lose their message, and with JS off AC-07 ("error … next to the field") is not met.
 - **Evidence:** I ran both checks: `true`/`true`/`true` in the browser regex, `false`/`false`/`false` in PHP.
-- **Fix:** Make the browser and server checks the same (or let the server accept international addresses). Redirect with field codes, for example `?status=invalid&f=contact`, and show the error next to that field. Keep a draft of the message in sessionStorage in JS.
+- **Fix:**
+  - Make the browser and server checks the same (or let the server accept international addresses).
+  - Redirect with field codes, for example `?status=invalid&f=contact`, and show the error next to that field.
+  - Keep a draft of the message in sessionStorage in JS.
 - **Confidence:** High.
 
 **R-06 · Content truthfulness · Medium**
@@ -82,23 +89,42 @@ Two problems are confirmed in a browser: after a form tab has been open more tha
 
 **R-11 · Maintainability / deploy · Low**
 - **Where:** `README.md:139-152`, `php/htaccess-root.txt:57-62`, `src/build.mjs:99`.
-- **Problem:** Deploy step 1 (`npm test`) rebuilds `dist/` without `SITE_URL`, so deployed pages get relative hreflang links and no canonical link. `site.css` and `site.js` are cached for 7 days but their file names never change, while HTML is `no-cache`, so returning visitors can get new HTML with old CSS/JS. `.webp` and `.png` files are not covered by the caching rule.
-- **Fix:** Document `SITE_URL=… npm run build` as the last step before upload, or have the build warn when it is empty. Add a content hash or `?v=` to the asset URLs. Add `webp` to the `FilesMatch` caching rule.
+- **Problem:**
+  - Deploy step 1 (`npm test`) rebuilds `dist/` without `SITE_URL`. The deployed pages then have relative hreflang links and no canonical link, and any earlier `SITE_URL` build is overwritten.
+  - `site.css` and `site.js` are cached for 7 days but their file names never change, while HTML is `no-cache`. After a redeploy, returning visitors can get new HTML with old CSS/JS.
+  - `.webp` and `.png` files are not covered by the caching rule.
+- **Fix:**
+  - Document `SITE_URL=… npm run build` as the last step before upload, or have the build warn when it is empty.
+  - Add a content hash or `?v=` to the asset URLs.
+  - Add `webp` to the `FilesMatch` caching rule.
 - **Confidence:** High.
 
 **R-12 · Tests and docs accuracy · Low**
 - **Where:** `docs/content-inventory.md:35`, `docs/requirements.md:84-85`, `docs/design.md:35`, `tests/`.
-- **Problem:** The inventory says EXIF removal is "checked by a test" – no test does this. NFR-03 promises an automated accessibility script with 0 violations; the suite has only custom structure checks, no axe-type scan. `npm test` never runs `contact.php`; its behaviour is covered only by the Playwright e2e suite, which did not catch R-01 or R-02. `design.md` still says `src/templates.mjs` holds the page layout and one function per page.
-- **Fix:** add an EXIF test, add axe-core to the e2e suite, add PHP behaviour tests (token age, refetch, missing token, oversize input), and update `design.md`.
+- **Problem:**
+  - The inventory says EXIF removal is "checked by a test". No test does this (I checked by hand with Pillow: no EXIF in any image).
+  - NFR-03 promises an automated accessibility script with 0 violations. The suite has only custom structure checks; there is no axe-type scan.
+  - `npm test` never runs `contact.php`; its behaviour is covered only by the Playwright e2e suite, and that suite did not catch R-01 or R-02.
+  - `design.md` still says `src/templates.mjs` holds the page layout and one function per page; since the refactor that code lives in `src/partials/` and `src/pages/`.
+- **Fix:** add an EXIF test (for example parse the JPEG markers in Node), add axe-core to the e2e suite, add PHP behaviour tests (token age, refetch, missing token, oversize input), and update `design.md`.
 - **Confidence:** High.
 
 ## Checked and fine
-- **Text escaping:** every content value goes through `esc()`, including attribute values; status texts are set with `textContent`. No XSS path found in the templates or in `site.js`.
-- **PHP never echoes input:** whitelisted `lang` and fixed status codes in the redirect (no header injection); arrays and invalid UTF-8 rejected; length limits in characters; control and C1 characters rejected; `error_log` writes fixed messages only.
-- **PHP tokens and file handling:** `hash_equals` with strict base64 and `ctype_digit` checks; future/expired times rejected; secret from `random_bytes`, stored as `secret.php` (0600), never in the repo; JSON lines with `flock`; non-POST → 405.
+- **Text escaping:** every content value goes through `esc()`, including attribute values. The status texts come from `data-*` attributes and are set with `textContent`. I found no XSS path in the templates or in `site.js`.
+- **PHP never echoes input:**
+  - The redirect target uses the whitelisted `lang` and fixed status codes, so header injection is not possible.
+  - Arrays and invalid UTF-8 are rejected.
+  - Length limits are counted in characters.
+  - Control characters and C1 characters are rejected (`\r\n` is normalised first).
+  - `error_log` only writes fixed messages.
+- **PHP tokens and file handling:** the token comparison uses `hash_equals` with strict base64 and `ctype_digit` checks, and future or expired times are rejected. The secret comes from `random_bytes`, is stored as `secret.php` (mode 0600) and never enters the repo. Messages are written as JSON lines with `flock` locks and fixed paths. Non-POST requests get 405.
 - **Parallel first requests:** 8 simultaneous first token requests did not break secret creation.
-- **`.htaccess`:** HTTP→HTTPS redirect; `private-data/` denied twice; dotfiles denied; CSP `'self'` with `frame-ancestors 'none'`, no inline scripts or `style=`; HSTS, nosniff, Referrer-Policy, Permissions-Policy.
-- **Translations:** same keys in all three languages; facts match the brief; only meaning problems are R-06 and R-09.
-- **CurrencyConverter:** not linked anywhere (tested); WeatherBot, Smart Campus, LinkedIn and GitHub URLs match the brief.
-- **Images:** no EXIF; alt texts match the photos.
-- **Accessibility basics:** one `h1` per page, skip link, landmarks, `aria-current`, labelled honeypot with `tabindex=-1`, menu button `aria-expanded` + Escape, `prefers-reduced-motion` turns off all animations; `site.js` 6.5 KB.
+- **`.htaccess`:**
+  - HTTP is redirected to HTTPS.
+  - `private-data/` is denied twice (its own `Require all denied` plus a rewrite rule in the root file), and dotfiles are denied.
+  - The CSP is `'self'` only, with `frame-ancestors 'none'`. The generated pages have no inline scripts and no `style=` attributes.
+  - HSTS, nosniff, Referrer-Policy and Permissions-Policy headers are set.
+- **Translations:** all three languages have the same keys (the build enforces this). Facts match the brief: KBTU, the major, 3rd year, school No. 40, Altyn Belgi, UNT 133 / JUZ40 / 50,000 ₸, the five subjects, hobbies, volunteering and mentoring, plans. Comparing KK, RU and EN side by side, the only meaning problems are R-06 and R-09.
+- **CurrencyConverter:** it is not linked anywhere (a test checks this). WeatherBot, Smart Campus, LinkedIn and GitHub URLs match the brief.
+- **Images:** no EXIF in any of them. The alt texts match what the photos show.
+- **Accessibility basics:** one `h1` per page, skip link, landmarks, `aria-current`, a labelled honeypot with `tabindex=-1`, the menu button's `aria-expanded` state and Escape key, and `prefers-reduced-motion` turning off all animations and transitions. `site.js` is 6.5 KB.

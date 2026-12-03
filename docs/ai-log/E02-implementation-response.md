@@ -35,15 +35,26 @@ The first complete version of the site is built in /home/claude/tsis/repo, follo
 ## Facts and translations I was unsure about
 - **Plans page, "Right now" list:** I wrote only facts from the brief (preparing documents for Europe; 3rd year at KBTU). There are no invented next steps.
 - **Course names in RU/KK:** I translated the five subject names myself (for example "Объектіге бағытталған бағдарламалау", using the abbreviation ОББ). The official KBTU names may differ.
-- **Kazakh wording to check with the owner:** "сәулет ғимараттарының суретін салу"; "тәлімгермін (ментормын)"; "детерминирленген брондау ережелері"; "«тұзды» хеш"; "2024 жылы түстім".
+- **Kazakh wording to check with the owner:**
+  - "сәулет ғимараттарының суретін салу" for drawing architectural buildings;
+  - "тәлімгермін (ментормын)" for being a mentor;
+  - "детерминирленген брондау ережелері";
+  - "«тұзды» хеш" for salted hash;
+  - "2024 жылы түстім" for entered in 2024.
 - **Russian:** "хеш с «солью»", and the major as "Вычислительная техника и программное обеспечение".
 - **Photo descriptions:** the alt texts describe the photos (grey KBTU polo shirt, lanyard, blue JUZ40 certificate with 133). I took these details from looking at the images, not from the brief.
 - **Tech stack wording:** the Smart Campus stack includes "no npm dependencies" and "optional LLM" as tags. "This website" has no repository link because the repo URL isn't known.
 
 ## Known gaps
-1. **Status message with JS off:** the form is stored without JS, but the static page can't read `?status=…`, so the visitor sees no confirmation.
-2. **Hosting assumptions not tested on InfinityFree:** localized 404s rely on `<If>` blocks wrapped in `mod_version`; `.htaccess` headers and HSTS; the HTTPS redirect via X-Forwarded-Proto; the host's anti-bot JS challenge vs. the token fetch.
+1. **Status message with JS off:** the form is stored without JS, but the static page can't read `?status=…`, so the visitor sees no confirmation. Fixing this means changing the redirect the spec prescribes (for example, a `:target` fragment per status) or having PHP render a localized result page.
+2. **Hosting assumptions not tested on InfinityFree:**
+   - the localized 404s rely on `<If>` blocks wrapped in `mod_version`; otherwise the neutral root 404 is used;
+   - the `.htaccess` headers and HSTS;
+   - the HTTPS redirect via X-Forwarded-Proto;
+   - whether the host's anti-bot JS challenge interferes with the token fetch.
 3. **Rate-limit files** (`rl-*.json`) are never cleaned up, and a token can be reused until it expires (the rate limit still applies).
 4. **No accessibility tooling** (axe or Lighthouse) or W3C validator was run, only the manual checks above.
-5. **Images and loading:** images stay JPEG as instructed (NFR-06 asks for WebP/AVIF); site.js loaded without `defer`.
-6. **The certificate (133 points)** is shown because the owner asked for it; content-inventory §3.1 applies.
+5. **Images and loading:**
+   - images stay JPEG as instructed; NFR-06 asks for WebP/AVIF, so that requirement is not met;
+   - site.js is loaded without `defer` (it is small and same-origin) so the menu and scroll-reveal don't jump on first paint, at the cost of a small render-blocking request.
+6. **The certificate (133 points)** is shown because the owner asked for it. The content-inventory note in §3.1 still applies if the teacher counts it as a grade.
