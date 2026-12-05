@@ -5,7 +5,7 @@
 
 Personal website of Dariga, a 3rd-year Computer Systems and Software student at KBTU (Almaty), built for TSIS #01
 (Software Engineering, KBTU) through a documented vibe-coding workflow. The design concept is **"Architect's sketchbook" (beige)**:
-architectural line drawings that draw themselves on blueprint paper, plus slowly drifting violet / coral / sun / cyan colour.
+warm cream paper with a pencil grid, sepia architectural drawings that draw themselves and watercolour washes in terracotta, gold, rose and sage (no blue).
 
 - Static HTML pages in **Kazakh, Russian and English** (one URL per page and language, correct `lang`, hreflang alternates)
 - Pages: Home, Education (incl. achievements), Projects, Life, Plans, Contact, localized 404, root language chooser
