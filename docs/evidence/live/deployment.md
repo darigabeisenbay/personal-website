@@ -5,6 +5,7 @@
 2. `dist/` packed as `site.zip` (without dotfiles) and uploaded with the InfinityFree File Manager → *Upload & Unzip* into `/htdocs`.
 3. `htdocs/.htaccess` (HTTPS redirect, CSP and security headers, custom 404, cache rules, dotfile and private-data denial) and `htdocs/private-data/.htaccess` (`Require all denied`) created in the File Manager editor with the content of `php/htaccess-root.txt` and `php/htaccess-private.txt`.
 4. Live checks L-01 … L-12 run in Chrome against the public URL (below); one real test message was sent and found in `private-data/messages.jsonl`.
+5. Owner change the same evening (CurrencyConverter linked, "This website" card and the Plans "Right now" list removed): rebuilt, the 6 changed pages uploaded as a zip with *Upload & Unzip*, checked live in all three languages (3 project cards, CurrencyConverter link present, no list on Plans).
 
 **Problems met and how they were solved:** the new account's File Manager showed "FTP login failed" for about two days while InfinityFree had a control-panel incident; it started to work after the owner logged in again and the control panel's one-time e-mail-permission question was answered (owner chose *I Approve*). The browser had cached InfinityFree's placeholder page for `/` from before the upload – a reload shows the language chooser (the server returns the site, checked with a no-cache request). Automated Playwright tests from the build environment cannot reach the live host (no network access there and InfinityFree's anti-bot JavaScript check), so the live checks were run in a real Chrome instead.
 
@@ -27,4 +28,4 @@
 
 <figure><img src='{{REPO}}/docs/evidence/live/live-contact-kk-sent.jpg'><figcaption>Figure 11 – Live contact form in Kazakh after sending a real test message: localized confirmation, focused and in view.</figcaption></figure>
 
-<figure><img src='{{REPO}}/docs/evidence/live/live-projects-en.jpg'><figcaption>Figure 12 – Live Projects page in English (CurrencyConverter deliberately without a repository link).</figcaption></figure>
+<figure><img src='{{REPO}}/docs/evidence/live/live-projects-en.jpg'><figcaption>Figure 12 – Live Projects page in English after the owner's change of 5 Dec (three projects, all linked to GitHub).</figcaption></figure>
