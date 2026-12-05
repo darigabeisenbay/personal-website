@@ -1,1 +1,1 @@
-PASS by measurement in Chrome (LCP 716 ms ≤ 2.5 s, CLS 0); a Lighthouse report itself was not generated – run Lighthouse in Chrome DevTools to add the score
+PASS by measurement in Chrome on the live site (LCP 716 ms ≤ 2.5 s, CLS 0); the Lighthouse score itself was not recorded
