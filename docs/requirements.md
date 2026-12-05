@@ -136,12 +136,12 @@ Story points (SP) use the Fibonacci scale (1, 2, 3, 5, 8).
 | **1 – MVP** | All Must items (1–9) deployed and usable in KK/RU/EN on the live HTTPS subdomain | 1–9 | 34 | AC-01–AC-07, AC-10, AC-11, AC-14–AC-16 pass on the live site |
 | **2 – Quality & launch** | Quality, accessibility, security, performance, review fixes from teacher checkpoints, final launch | 10–17 (+18 if time) | 20 (+3) | All AC-01–AC-16 pass; NFR verification results recorded; launch checkpoint approved |
 
-## 6. Teacher-supervision checkpoints
+## 6. Checkpoints and what changed after each review
 
-| Checkpoint | Evidence to show | Teacher feedback | What changed |
+| Checkpoint | Evidence | Feedback (source) | What changed |
 |---|---|---|---|
-| Requirements | `docs/brief.md`, this `docs/requirements.md` (audience, scope, risks, FR/NFR, user stories, backlog) | to be filled by the student | to be filled by the student |
-| Design | Design concept "Blueprint & colour", sitemap, wireframes (mobile + desktop), colour palette with contrast ratios, typography for KK/RU/EN | to be filled by the student | to be filled by the student |
-| Prototype | Iteration 1 MVP live on the InfinityFree HTTPS subdomain; language switch and contact form demo; Git history | to be filled by the student | to be filled by the student |
-| Quality | Test results: AC checklist, Lighthouse (performance/accessibility), axe report, keyboard/screen-reader notes, security checks, translation review | to be filled by the student | to be filled by the student |
-| Launch | Final live site, README.md, AGENTS.md, traceability table (requirements → ACs → tests), list of fixes made after review | to be filled by the student | to be filled by the student |
+| Requirements | `docs/requirements.md`, `docs/brief.md` | own review of the AI draft E01: 3 targets unrealistic or not measurable | NFR-02 (≥ 1 tester), NFR-03 (own checks + Lighthouse), NFR-04 (EXIF script) corrected |
+| Design | sitemap, UML, wireframes, decisions D1–D6 | own check against the hosting limits (no Node, no `mail()`) | static generation per language + private PHP storage chosen (D1, D2) |
+| Prototype | first AI version, tag `v0.1-ai-first` | E2E tests E03: no confirmation without JavaScript (T-11); 2 px overflow (T-03) | `:target` status fix (E04); refactoring with WebP images (E05) |
+| Quality | test results, `docs/review-log.md` | independent read-only review E06: 12 findings; owner review: "more beautiful, beige, no blue, advanced animation" | 9 findings accepted, 2 corrected, 1 rejected; design v2 (E07) |
+| Launch | live URL, live checks L-01 … L-12 | live checks (all PASS); owner review on 5 Dec: link CurrencyConverter, remove "This website" card and the Plans list | 6 pages rebuilt and re-uploaded, tests and requirements FR-07/AC-01/AC-02 updated |
