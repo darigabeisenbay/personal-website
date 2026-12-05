@@ -1,5 +1,8 @@
 # Dariga – personal website (KK · RU · EN)
 
+**Live site:** https://dariga-portfolio.infinityfree.io · **Repository:** https://github.com/darigabeisenbay/personal-website · **Release:** `v1.0`
+
+
 Personal website of Dariga, a 3rd-year Computer Systems and Software student at KBTU (Almaty), built for TSIS #01
 (Software Engineering, KBTU) through a documented vibe-coding workflow. The design concept is **"Architect's sketchbook" (beige)**:
 architectural line drawings that draw themselves on blueprint paper, plus slowly drifting violet / coral / sun / cyan colour.
