@@ -666,7 +666,7 @@ def t_links(c: Ctx):
                                f"returned 200; all #fragments exist on the target page")
 
 
-@test("T-07", "External links: target=_blank with rel=noopener noreferrer + hidden 'new tab' text; CurrencyConverter not linked",
+@test("T-07", "External links: target=_blank with rel=noopener noreferrer + hidden 'new tab' text",
       "FR-07, FR-12, AC-02, NFR-03")
 def t_external(c: Ctx):
     problems = []
@@ -688,14 +688,13 @@ def t_external(c: Ctx):
                 check("noreferrer" in rel, problems, f"{path}: {a['href']} has no noreferrer")
                 if a["target"] == "_blank":
                     check(bool(a["hidden"].strip()), problems, f"{path}: {a['href']} opens new tab without hidden notice")
-                check("currencyconverter" not in a["href"].lower(), problems, f"{path}: CurrencyConverter repository linked")
             if path.endswith("projects.html"):
                 hrefs = " ".join(a["href"] for a in links)
                 check("WeatherBot" in hrefs and "smartCampus" in hrefs, problems, f"{path}: WeatherBot/Smart Campus links missing")
     finally:
         ctx.close()
     return summarize(problems, f"{seen} external links (LinkedIn, GitHub, WeatherBot, Smart Campus) all have target=_blank, "
-                               f"rel=\"noopener noreferrer\" and a hidden new-tab notice; no CurrencyConverter link")
+                               f"rel=\"noopener noreferrer\" and a hidden new-tab notice")
 
 
 @test("T-08", "Contact form client-side validation in KK/RU/EN: localized messages, aria-invalid, aria-describedby, focus",

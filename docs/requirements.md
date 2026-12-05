@@ -28,7 +28,7 @@
 | C-03 | Complete KK/RU/EN versions of all essential content, navigation, buttons, validation messages and metadata; correct `lang`; UTF-8 | [B: Assignment constraints] |
 | C-04 | Only truthful facts from the brief; no private identifiers, home address, phone number, grades or documents | [B: lines 3–4, 14] |
 | C-05 | No authentication of any kind (no cosmetic login) | [B: Assignment constraints] |
-| C-06 | CurrencyConverter repo must not be linked until the hard-coded API key is removed/rotated | [B: Projects (c)] |
+| C-06 | ~~CurrencyConverter repo must not be linked until the hard-coded API key is removed/rotated~~ – changed 2026-12-05: linked at the owner's request; owner advised to revoke the key | [B: Projects (c)] |
 | C-07 | Build tools (if any) may run only on the developer's machine; the deployed output is plain HTML/CSS/JS/PHP | C-01 |
 
 ### 2.3 Exclusions (deliberately NOT built)
@@ -40,7 +40,6 @@
 | Server-side JavaScript (Node, SSR frameworks) | C-01 |
 | Third-party analytics, trackers, ad scripts, cookie banners | Privacy (NFR-04); not needed |
 | Downloadable CV, grades, certificates as documents | C-04 |
-| Link to the CurrencyConverter repository | C-06 |
 | Paid custom domain | C-02 |
 
 ### 2.4 Risks
@@ -67,7 +66,7 @@
 | FR-04 | Each language version sets the correct `<html lang>` (`kk`, `ru`, `en`), a translated `<title>` and meta description, and `hreflang` alternates. | HTML inspection / validator script |
 | FR-05 | Navigation (header menu, mobile menu, footer) links to all main sections and highlights the current one. | Manual test on desktop and mobile widths |
 | FR-06 | The About section lists university, major, year, high school + Altyn Belgi, the five completed subjects with descriptions, hobbies, extracurricular activities and plans. | Content checklist vs. brief |
-| FR-07 | The Projects section shows WeatherBot and Smart Campus with tech stack and GitHub link, CurrencyConverter **without** any repository link, and this website. | Content review; search built HTML for `CurrencyConverter` repo URL (must be absent) |
+| FR-07 | The Projects section shows WeatherBot, Smart Campus and CurrencyConverter, each with tech stack and GitHub link (changed 2026-12-05 by the owner: CurrencyConverter linked, "this website" card removed). | Content review; search built HTML for `CurrencyConverter` repo URL (must be absent) |
 | FR-08 | The Achievements section shows the UNT certificate (133 points, JUZ40, 50,000 ₸) together with `ent-award.jpg`, and the Altyn Belgi medal. | Visual check; image + caption present in 3 languages |
 | FR-09 | The contact form (name, e-mail/contact, message) submits to a PHP endpoint that validates input server-side, rejects spam (honeypot, min. fill time, rate limit) and stores valid messages server-side. | Submit valid, invalid, honeypot-filled and repeated messages on the live host; inspect stored file |
 | FR-10 | Form validation messages and success/error feedback are shown in the page's language, both client-side and server-side. | Submit invalid data in each language |
@@ -94,7 +93,7 @@
 
 | ID | User story | Acceptance criteria (Given / When / Then) | Related |
 |---|---|---|---|
-| US-01 | As a **recruiter**, I want to see Dariga's projects with their tech stacks and links, so that I can judge her practical skills. | **AC-01** Given I am on the Projects section in any language, When it loads, Then I see WeatherBot, Smart Campus, CurrencyConverter and this website, each with its tech stack. <br>**AC-02** Given I view the CurrencyConverter card, When I look for a repository link, Then there is none, while WeatherBot and Smart Campus link to their GitHub repositories. | FR-07 |
+| US-01 | As a **recruiter**, I want to see Dariga's projects with their tech stacks and links, so that I can judge her practical skills. | **AC-01** Given I am on the Projects section in any language, When it loads, Then I see WeatherBot, Smart Campus and CurrencyConverter, each with its tech stack. <br>**AC-02** Given I view a project card, When I look for the repository link, Then WeatherBot, Smart Campus and CurrencyConverter each link to their GitHub repository (changed 2026-12-05 by the owner). | FR-07 |
 | US-02 | As a **Kazakh-speaking visitor**, I want to switch the whole site to Kazakh, so that I can read everything in my language. | **AC-03** Given I am on any main page in EN or RU, When I choose "KK" in the language switch, Then the same page opens in Kazakh with `lang="kk"` and a Kazakh title. <br>**AC-04** Given the page is in Kazakh, When I read navigation, buttons, form labels and validation messages, Then none of them are in another language. | FR-02–04, FR-10, NFR-08 |
 | US-03 | As an **admissions officer**, I want to see her education and awards, so that I can assess her academic background. | **AC-05** Given I open the About/Achievements section, When it loads, Then I see KBTU, the major, 3rd year, school No. 40 with Altyn Belgi, and the UNT certificate (133 points) with its photo and alt text. | FR-06, FR-08 |
 | US-04 | As a **visitor**, I want to send Dariga a message through the site, so that I can contact her without knowing her e-mail. | **AC-06** Given I filled in all fields validly, When I submit the form, Then I see a success message in the page language and the message is stored on the server. <br>**AC-07** Given I left the message empty or entered an invalid e-mail, When I submit, Then the form is not stored and an error in the page language is shown next to the field and announced to screen readers. | FR-09–11 |
@@ -115,7 +114,7 @@ Story points (SP) use the Fibonacci scale (1, 2, 3, 5, 8).
 | 2 | Layout, header/footer navigation, responsive grid | FR-05, NFR-01, AC-11 | Must | 5 | 1 |
 | 3 | Language switch + `lang`/title/meta/hreflang per page | FR-03, FR-04, AC-03 | Must | 3 | 1 |
 | 4 | Home + About content (KK/RU/EN) | FR-01, FR-06, AC-05, AC-16 | Must | 5 | 1 |
-| 5 | Projects section (no CurrencyConverter link) | FR-07, AC-01, AC-02 | Must | 3 | 1 |
+| 5 | Projects section with GitHub links | FR-07, AC-01, AC-02 | Must | 3 | 1 |
 | 6 | Achievements with UNT photo + alt text | FR-08, AC-05 | Must | 2 | 1 |
 | 7 | Contact links + PHP form with validation, storage, honeypot, CSRF, localized messages | FR-09–12, AC-06–AC-09 | Must | 8 | 1 |
 | 8 | Basic accessibility: semantics, skip link, focus, labels, contrast | NFR-03, AC-10 | Must | 3 | 1 |

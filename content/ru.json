@@ -123,12 +123,11 @@
   },
   "projects": {
     "title": "Проекты – Дарига",
-    "description": "Проекты Дариги: WeatherBot (Telegram-бот на Python), Smart Campus – проверка доступности аудиторий (Node.js), CurrencyConverter (Java) и этот сайт.",
+    "description": "Проекты Дариги: WeatherBot (Telegram-бот на Python), Smart Campus – проверка доступности аудиторий (Node.js) и CurrencyConverter (Java).",
     "h1": "Проекты",
     "intro": "Проекты, которые я сделала, и технологии, на которых они построены.",
     "stackLabel": "Технологии",
     "repoLink": "Исходный код на GitHub",
-    "notPublic": "Без ссылки на репозиторий",
     "items": {
       "weatherbot": {
         "name": "WeatherBot",
@@ -163,18 +162,8 @@
           "OkHttp",
           "org.json",
           "Open Exchange Rates API"
-        ]
-      },
-      "website": {
-        "name": "Этот сайт",
-        "text": "Сайт, который вы читаете: страницы на казахском, русском и английском языках, сгенерированные небольшим скриптом на Node.js без зависимостей, контактная форма на PHP и дизайн в стиле чертежа.",
-        "stack": [
-          "HTML",
-          "CSS",
-          "JavaScript",
-          "Node.js (сборка)",
-          "PHP"
-        ]
+        ],
+        "url": "https://github.com/darigabeisenbay/CurrencyConverter"
       }
     }
   },
@@ -215,11 +204,6 @@
       "title": "Карьера в крупной IT-компании",
       "text": "Я хочу построить карьеру в крупной технологической компании."
     },
-    "nextTitle": "Сейчас",
-    "next": [
-      "Я готовлю документы для учёбы в Европе.",
-      "Я учусь на 3-м курсе КБТУ по специальности «Вычислительная техника и программное обеспечение»."
-    ],
     "ctaText": "Хотите поговорить об учёбе или о совместной работе?",
     "ctaLink": "Напишите мне"
   },

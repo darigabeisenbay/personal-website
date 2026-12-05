@@ -43,7 +43,7 @@ Build, tests and PHP check must pass before a change is finished.
 ## Acceptance criteria (summary)
 Full list: [`docs/requirements.md`](docs/requirements.md) (FR-01…FR-14, NFR-01…NFR-10, AC-01…AC-16).
 - All pages exist in KK/RU/EN, the switch leads to the same page, correct `lang`, title, description, hreflang (AC-03/04).
-- Projects: WeatherBot and Smart Campus linked, CurrencyConverter without link, this website (AC-01/02).
+- Projects: WeatherBot, Smart Campus and CurrencyConverter, each with its GitHub link (AC-01/02; owner decision 2026-12-05).
 - Education: KBTU, major, 3rd year, school No. 40 + Altyn Belgi, UNT certificate with photo and alt text (AC-05).
 - Contact form: localized validation and status, works without JS, honeypot + token + rate limit, private storage (AC-06–09).
 - Keyboard, mobile 320–1920 px without horizontal scroll, reduced motion, HTTPS redirect (AC-10–15).
@@ -51,7 +51,6 @@ Full list: [`docs/requirements.md`](docs/requirements.md) (FR-01…FR-14, NFR-01
 ## Do not
 - commit secrets, `private-data/` contents, `secret.php`, stored messages or hosting passwords;
 - add trackers, analytics, cookies, ads, third-party fonts/scripts/CDNs or frameworks/dependencies;
-- link the CurrencyConverter repository (it contains a hard-coded API key) – describe it without a link;
 - publish grades, GPA, transcripts, documents, phone number, address, personal e-mail, date of birth or the surname in page text (the surname printed on the certificate in `ent-award.jpg` is an accepted owner decision, see docs/brief.md)
   outside the LinkedIn/GitHub URLs;
 - use PHP `mail()` or anything that needs Node.js on the server;

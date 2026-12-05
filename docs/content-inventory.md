@@ -13,7 +13,7 @@ Every item exists in `content/kk.json`, `content/ru.json` and `content/en.json` 
 | Education | School No. 40, Almaty Region, 2024, Altyn Belgi | ✓ | ✓ | ✓ | owner | public |
 | Education | UNT certificate: 133 points, JUZ40, 50,000 ₸ + photo `ent-award.jpg` | ✓ | ✓ | ✓ | owner; photo owned by Dariga; certificate design © JUZ40 (shown only as part of a personal photo) | public at owner's explicit request – see 3.1 |
 | Education | 5 completed subjects with descriptions | ✓ | ✓ | ✓ | owner | public (no course grades) |
-| Projects | WeatherBot, Smart Campus (+ GitHub links), CurrencyConverter (no link), this website | ✓ | ✓ | ✓ | owner's public GitHub repositories, checked 2026-11-30 | public |
+| Projects | WeatherBot, Smart Campus, CurrencyConverter (+ GitHub links; CurrencyConverter linked at the owner's request 2026-12-05) | ✓ | ✓ | ✓ | owner's public GitHub repositories, checked 2026-11-30 | public |
 | Life | Reading, architectural drawing, volunteering, mentoring at KBTU | ✓ | ✓ | ✓ | owner | public |
 | Plans | Study in Europe, big-tech career | ✓ | ✓ | ✓ | owner | public |
 | Contact | LinkedIn URL (tracking parameters removed), GitHub URL | ✓ | ✓ | ✓ | owner | public |
@@ -44,7 +44,7 @@ Every item exists in `content/kk.json`, `content/ru.json` and `content/en.json` 
 | **Copyright** | Photos are the owner's; the certificate design belongs to JUZ40; the course slides and sample websites (Mihail Eric, Lex Fridman, Karpathy) were only studied, not copied. No third-party icons, fonts or images are used. | Every asset listed in §1 with its owner; code MIT, content © Dariga. |
 | **False claims** | AI-generated text tends to embellish ("expert", "award-winning", invented skills or dates). | Brief = single source of truth; AGENTS.md forbids invented facts; every sentence reviewed by the owner; a test searches for forbidden words such as "expert", "fluent", "award-winning". |
 | **Bias in generated text** | Generated texts may be stereotyped (e.g. gendered wording, over-modest or over-promotional tone) or translate unevenly (Kazakh weaker than English). | Neutral first-person tone; same structure and meaning in all three languages; Kazakh and Russian reviewed by the owner (native speaker). |
-| **Account security** | Hosting (InfinityFree), GitHub, LinkedIn and the AI tool accounts could be taken over; leaked API keys in public repositories (found: CurrencyConverter contains a hard-coded key). | Unique passwords + 2FA on GitHub, e-mail and LinkedIn; InfinityFree password not shared or stored in the repo; no secrets in the repo (test); CurrencyConverter not linked – owner advised to revoke the key and remove it from the history. |
+| **Account security** | Hosting (InfinityFree), GitHub, LinkedIn and the AI tool accounts could be taken over; leaked API keys in public repositories (found: CurrencyConverter contains a hard-coded key). | Unique passwords + 2FA on GitHub, e-mail and LinkedIn; InfinityFree password not shared or stored in the repo; no secrets in the repo (test); owner advised to revoke the CurrencyConverter key and remove it from the history; the repository is linked at her request (2026-12-05) |
 | **Visitors' data** | The form collects a name and a contact address. | Only necessary fields; privacy statement next to the form in 3 languages; no cookies, no trackers; messages not published; deletion on request. |
 
 ### 3.1 Note on the UNT score

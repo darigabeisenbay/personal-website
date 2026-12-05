@@ -85,11 +85,13 @@ test('key check detects missing and extra keys', () => {
   assert.ok(problems.some((p) => p.includes('missing key "b.d"')));
 });
 
-test('CurrencyConverter is never linked to GitHub', () => {
-  for (const [name, h] of Object.entries(html)) {
-    assert.doesNotMatch(h, /github\.com\/[^"'\s<>]*currency/i, `${name} links the CurrencyConverter repo`);
+test('projects link to the three GitHub repositories (CurrencyConverter linked by owner decision 2026-12-05)', () => {
+  for (const l of LANGS) {
+    const h = html[`${l}/projects`];
+    for (const repo of ['WeatherBot', 'smartCampus', 'CurrencyConverter']) {
+      assert.match(h, new RegExp(`href="https://github\\.com/darigabeisenbay/${repo}"`), `${l}: ${repo} link missing`);
+    }
   }
-  for (const l of LANGS) assert.ok(html[`${l}/projects`].includes('CurrencyConverter'), `${l}: CurrencyConverter card missing`);
 });
 
 test('WeatherBot and Smart Campus link to their repositories', () => {
