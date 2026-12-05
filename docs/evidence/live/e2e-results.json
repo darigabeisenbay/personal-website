@@ -1,0 +1,91 @@
+{
+ "base_url": "https://dariga-portfolio.infinityfree.io",
+ "date": "2026-12-05",
+ "tool": "Chrome (owner's browser) via Claude in Chrome; checks run as page scripts and navigations",
+ "tests": [
+  {
+   "id": "L-01",
+   "title": "All 23 pages load over HTTPS with correct lang and title",
+   "covers": "FR-02, FR-04, AC-03",
+   "result": "PASS",
+   "observation": "23/23 pages HTTP 200; 23 titles; 0 wrong lang attributes"
+  },
+  {
+   "id": "L-02",
+   "title": "Language switch on every main page points to the same page",
+   "covers": "FR-03, AC-03",
+   "result": "PASS",
+   "observation": "0 wrong switch links on 18 main pages"
+  },
+  {
+   "id": "L-03",
+   "title": "Internal links and assets resolve",
+   "covers": "FR-02, FR-05, NFR-07",
+   "result": "PASS",
+   "observation": "29/29 internal URLs (pages, CSS, JS, images) HTTP 200"
+  },
+  {
+   "id": "L-04",
+   "title": "HTTP is redirected to HTTPS",
+   "covers": "AC-15, NFR-05",
+   "result": "PASS",
+   "observation": "http://…/ru/projects.html → https://…/ru/projects.html (lang=ru)"
+  },
+  {
+   "id": "L-05",
+   "title": "Private data not reachable by URL",
+   "covers": "AC-09, NFR-05",
+   "result": "PASS",
+   "observation": "private-data/messages.jsonl and secret.php → 403 Forbidden (InfinityFree error page); /.htaccess not served"
+  },
+  {
+   "id": "L-06",
+   "title": "Security headers present",
+   "covers": "NFR-05",
+   "result": "PASS",
+   "observation": "CSP, HSTS, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy set; HTML Cache-Control no-cache"
+  },
+  {
+   "id": "L-07",
+   "title": "Unknown URLs return localized 404",
+   "covers": "FR-14",
+   "result": "PASS",
+   "observation": "/en/no-such-page.html → 404, English page with home link; /kk/abc.html → 404 Kazakh page; /nothing-here → 404 neutral page with 3 language links"
+  },
+  {
+   "id": "L-08",
+   "title": "contact.php rejects GET; token endpoint not cached",
+   "covers": "FR-09, NFR-05",
+   "result": "PASS",
+   "observation": "GET → 405; ?token=1 → 200 JSON, Cache-Control no-store"
+  },
+  {
+   "id": "L-09",
+   "title": "Client validation in Kazakh on the live site",
+   "covers": "FR-10, AC-04, AC-07",
+   "result": "PASS",
+   "observation": "empty submit → 3 Kazakh field errors, focus on the name field"
+  },
+  {
+   "id": "L-10",
+   "title": "Real message through the live form (JS on)",
+   "covers": "FR-09, FR-10, AC-06",
+   "result": "PASS",
+   "observation": "\"Рахмет! Хабарламаңыз жіберілді.\" shown, in view and focused; messages.jsonl (194 B) + rate-limit files created in private-data/"
+  },
+  {
+   "id": "L-11",
+   "title": "No third-party requests on the live site",
+   "covers": "NFR-04",
+   "result": "PASS",
+   "observation": "all resources from dariga-portfolio.infinityfree.io only"
+  },
+  {
+   "id": "L-12",
+   "title": "Load performance of the English home page (Chrome, desktop)",
+   "covers": "NFR-06, AC-12",
+   "result": "PASS",
+   "observation": "LCP 716 ms, CLS 0.000, TTFB 121 ms, load 300 ms, 6 requests, JS 4.2 KB (repeat view)"
+  }
+ ]
+}
